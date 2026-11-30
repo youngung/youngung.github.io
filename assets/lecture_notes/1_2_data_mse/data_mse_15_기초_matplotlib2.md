@@ -364,12 +364,7 @@ plt.show()
 
 <a id="72-3차원-mesh-그리기"></a>
 
-아래의 회전 GIF는 원본 데이터와 축 범위를 고정하고 카메라의 방위각만 바꾸어 만든 것이다.
-한 바퀴를 약 8초 동안 천천히 돌려 보여 준다.
-같은 모양을 여러 방향에서 보며 깊이와 가려진 위치를 확인해 보자.
-코드에서 시점을 직접 바꾸려면 <code>ax.view_init(elev=25, azim=45)</code>처럼
-<code>elev</code>(고도각)와 <code>azim</code>(방위각)을 도 단위로 지정한다.
-회전하는 것은 관찰 시점이며, 데이터의 좌표를 회전시키는 것은 아니다.
+
 
 ## 7.2. 3차원 격자선 그리기
 
@@ -395,6 +390,14 @@ plt.show()
 ~~~
 
 ![이차함수 표면을 격자선으로 표현한 3차원 그래프](/assets/img/lecture_notes/data_mse/matplotlib15_paraboloid_wireframe.png){: style="width: 840px; max-width: 100%; height: auto;"}
+
+
+아래의 회전 GIF는 원본 데이터와 축 범위를 고정하고 카메라의 방위각만 바꾸어 만든 것이다.
+한 바퀴를 약 8초 동안 천천히 돌려 보여 준다.
+같은 모양을 여러 방향에서 보며 깊이와 가려진 위치를 확인해 보자.
+코드에서 시점을 직접 바꾸려면 <code>ax.view_init(elev=25, azim=45)</code>처럼
+<code>elev</code>(고도각)와 <code>azim</code>(방위각)을 도 단위로 지정한다.
+회전하는 것은 관찰 시점이며, 데이터의 좌표를 회전시키는 것은 아니다.
 
 ![여러 시점에서 본 이차함수 격자선 표면의 회전 영상](/assets/img/lecture_notes/data_mse/matplotlib15_paraboloid_wireframe_rotation.gif){: style="width: 720px; max-width: 100%; height: auto;"}
 
@@ -506,20 +509,7 @@ X, Y, Z의 shape은 모두 (3, 5)다.
 X[1, 2] = x[2] = 0, Y[1, 2] = y[1] = 0이므로 Z[1, 2] = 0이다.
 -->
 
-## 문제 6: 오차막대의 의미
-
-한 조건에서 독립적으로 9회 반복 측정한 표본 표준편차가 6 MPa다.
-평균 ± 표준편차를 그릴 때와 평균 ± 표준오차를 그릴 때 각각 <code>yerr</code>에 넣을 값을 구하고,
-두 오차막대가 무엇을 나타내는지 설명하시오.
-
-<!--
-풀이와 해답:
-평균 ± 표준편차: yerr=6, 개별 측정값의 퍼짐을 나타낸다.
-평균 ± 표준오차: yerr=6/np.sqrt(9)=2, 평균의 표준오차 추정값을 나타낸다.
-둘 중 어느 것도 정의를 밝히지 않은 채 신뢰구간이라고 부르지 않는다.
--->
-
-## 문제 7: 2차원 Axes 배열
+## 문제 6: 2차원 Axes 배열
 
 <code>fig, axes = plt.subplots(2, 2)</code>로 만든 그림에서
 첫 번째 행·두 번째 열의 Axes에 <code>x</code>, <code>y</code>의 선 그래프를 그리는 코드를 쓰시오.
