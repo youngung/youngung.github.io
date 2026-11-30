@@ -3,7 +3,7 @@ layout: distill
 title: Tresca와 von Mises 항복조건
 description: Tresca와 von Mises 등가응력, 항복면과 계산 예제
 target: 학부 3학년
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_yield_criteria/
 featured: true
 prerequisite: 항복조건의 기초, 주응력과 편차응력
 toc: false
@@ -30,7 +30,7 @@ authors:
 
 # 1. 두 항복조건을 비교하는 이유
 
-[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)에서는
+[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)에서는
 다축 응력텐서를 등가응력 $\sigma_{eq}$으로 환산하고, 이를 일축 항복응력 $\sigma^Y$와
 비교하여 항복을 판정하는 일반적인 틀을 배웠다. 이 장에서는 연성금속에 널리 사용하는
 [Tresca](https://en.wikipedia.org/wiki/Henri_Tresca)와 [von Mises](https://en.wikipedia.org/wiki/Richard_von_Mises) 항복조건을 각각 정의하고, 같은 응력 상태에 대한 두 예측을 비교한다.
@@ -645,4 +645,4 @@ von Mises에서 200/sqrt(4800)=2.887이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md)

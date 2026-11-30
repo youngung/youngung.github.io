@@ -29,9 +29,9 @@ authors:
 
 # 1. 12장에서 13장으로
 
-[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)에서는
+[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)에서는
 항복함수 $f(\boldsymbol\sigma)=\sigma_{eq}(\boldsymbol\sigma)-\sigma^Y$의 일반적인 틀을 정의하고,
-[12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_yield_criteria.md)에서는
+[12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)에서는
 이를 Tresca와 von Mises 항복조건에 적용했다.
 $f<0$이면 탄성 영역, $f=0$이면 항복면 위라고 구분했다.
 그러나 12-1장의 7.3절에서 강조했듯이 항복조건은 **소성변형이 가능한 경계**만 정해 줄 뿐,
@@ -932,4 +932,4 @@ $\boldsymbol s:\boldsymbol I=\operatorname{tr}(\boldsymbol s)=0$ 때문에 사�
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_yield_criteria.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)

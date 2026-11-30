@@ -802,8 +802,8 @@ $[\boldsymbol t]_{\mathrm{new}}=\begin{bmatrix}90\\0\end{bmatrix}\,\mathrm{MPa}$
 새 첫 번째 축이 최대 주응력 90 MPa에 해당하는 주축이므로 본문의 결과와 일치한다.
 -->
 
-다음 자료: [소성 항복](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)
+다음 자료: [소성 항복](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_10_plane_condition.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_10_plane_condition.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)

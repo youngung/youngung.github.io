@@ -3,7 +3,7 @@ layout: distill
 title: 항복조건의 기초
 description: 항복응력, 등가응력, 항복함수와 응력공간
 target: 학부 3학년
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield/
 featured: true
 prerequisite: 선형 탄성, 주응력과 편차응력
 toc: false
@@ -361,7 +361,7 @@ $1,2$는 평면 내 두 주축을 구분하는 첨자이며, 이 그림에서는
 - 항복함수 $f=\sigma_{eq}-\sigma^Y$에서 $f=0$이 항복의 경계다.
 - 응력공간의 한 점은 물체의 위치가 아니라 한 위치에서의 응력 상태를 뜻한다.
 
-다음 [12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_yield_criteria.md)에서는
+다음 [12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)에서는
 이 일반론을 Tresca와 von Mises 항복조건에 적용하여 실제 등가응력과 항복 여부를 계산한다.
 
 # 9. 연습 문제
@@ -441,4 +441,4 @@ sigma_eq=230 MPa이면 f=30 MPa이므로 현재 항복면 외부이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_11_stress_transformation.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_yield_criteria.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_11_stress_transformation.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)
