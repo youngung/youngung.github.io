@@ -1,0 +1,71 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{amsmath}
+\usepackage{kotex}
+\usetikzlibrary{arrows.meta}
+\definecolor{surface}{RGB}{130,145,156}
+\definecolor{stress}{RGB}{35,100,175}
+\definecolor{plastic}{RGB}{195,70,45}
+\definecolor{planestress}{RGB}{205,105,25}
+\definecolor{hydro}{RGB}{30,130,95}
+\begin{document}
+\begin{tikzpicture}[>=Latex,font=\sffamily,line cap=round,line join=round,
+ x={(.804984cm,-.896891cm)},y={(1.609969cm,.448445cm)},z={(0cm,1.494818cm)},
+ declare function={
+ sx(\m,\t)=\m+cos(\t)/sqrt(3)+sin(\t)/3;
+ sy(\m,\t)=\m-cos(\t)/sqrt(3)+sin(\t)/3;
+ sz(\m,\t)=\m-2*sin(\t)/3;
+ }]
+% 직교 단위벡터 h=(2,4,0)/sqrt(20), v=(-12,6,20)/sqrt(580)에 정사영한다.
+% 세 좌표축 모두 같은 배율 1.8 cm로 투영한다. 시선 방향은 (4,-2,3)/sqrt(29)이다.
+% s=(cos(t)/sqrt(3)+sin(t)/3, -cos(t)/sqrt(3)+sin(t)/3, -2sin(t)/3).
+% tr(s)=0, s:s=2/3이므로 정규화 von Mises 등가응력은 1이다.
+\foreach \t in {150,160,140,170,130,180,120,190,110,200,100,210,90,220,80,230,70,240,60,250,50,260,40,270,30,280,20,290,10,300,0,310,350,320,340,330} {
+ \pgfmathsetmacro{\u}{\t+10}
+ \pgfmathsetmacro{\shade}{14+10*(1+sin(\t))/2}
+ \fill[surface!\shade!white,draw=surface!15,line width=.12pt]
+ ({sx(-0.9,\t)},{sy(-0.9,\t)},{sz(-0.9,\t)})--
+ ({sx(1.05,\t)},{sy(1.05,\t)},{sz(1.05,\t)})--
+ ({sx(1.05,\u)},{sy(1.05,\u)},{sz(1.05,\u)})--
+ ({sx(-0.9,\u)},{sy(-0.9,\u)},{sz(-0.9,\u)})--cycle;
+}
+\foreach \m in {-0.9,1.05} {
+ \draw[surface,thick] plot[domain=0:360,samples=91,variable=\t]
+ ({sx(\m,\t)},{sy(\m,\t)},{sz(\m,\t)});
+}
+
+% sigma_3=0에서 기존 평면 그림의 항복 타원을 복원한다.
+\draw[planestress,very thick] plot[domain=0:360,samples=121,variable=\t]
+ ({cos(\t)/sqrt(3)+sin(\t)},{-cos(\t)/sqrt(3)+sin(\t)},0);
+\draw[hydro,densely dotted,thick,->] (-1.1,-1.1,-1.1)--(1.23,1.23,1.23)
+ node[above,font=\small] {정수압 축};
+\draw[black!65,->] (0,0,0)--(2.15,0,0) node[right] {$\sigma_1/\sigma^Y$};
+\draw[black!65,->] (0,0,0)--(0,2.15,0) node[right] {$\sigma_2/\sigma^Y$};
+\draw[black!65,->] (0,0,0)--(0,0,2.15) node[above] {$\sigma_3/\sigma^Y$};
+
+% 응력 증분은 앞 그림과 같은 방향이며 sigma_3 성분이 0이다.
+\coordinate (P) at (.3,-.2,0);
+\coordinate (Q) at (1,1,0);
+\coordinate (R) at (0,1,0);
+\coordinate (A) at (1,0,0);
+\draw[stress,very thick,->] (P)--++(-.25,.375,0);
+\draw[stress,very thick,->] (Q)--++(-.44,.44,0);
+\draw[stress,very thick,->] (R)--++(.0875,-.5,0);
+% 연관 유동 방향은 Q에서 (1,1,-2), A에서 (2,-1,-1)이다.
+\draw[plastic,very thick,dashed,->] (Q)--++(.26,.26,-.52);
+\draw[plastic,very thick,dashed,->] (A)--++(.52,-.26,-.26);
+\foreach \p in {P,Q,R,A} \fill[black!85] (\p) circle (1.9pt);
+\node[below left=1pt] at (P) {$P$};
+\node[below left=2pt] at (Q) {$Q$};
+\node[above right=1pt] at (R) {$R$};
+\node[below left=1pt] at (A) {$A$};
+
+\node[font=\bfseries] at (canvas cs:x=0cm,y=3.95cm)
+ {주응력 공간에서 본 응력 증분과 소성변형률 증분};
+\node[anchor=west,font=\small] at (canvas cs:x=-3.3cm,y=-2.9cm)
+ {회색 원통은 항복면 $f=0$, 주황색 타원은 $\sigma_3=0$ 단면};
+\draw[stress,very thick,->] (canvas cs:x=-3.25cm,y=-3.55cm)--(canvas cs:x=-2.55cm,y=-3.55cm)
+ node[right,black,font=\small] {응력 증분 $d\boldsymbol\sigma$};
+\draw[plastic,very thick,dashed,->] (canvas cs:x=.15cm,y=-3.55cm)--(canvas cs:x=.85cm,y=-3.55cm)
+ node[right,black,font=\small] {소성변형률 증분 $d\boldsymbol\varepsilon^{pl}$};
+\end{tikzpicture}
+\end{document}
