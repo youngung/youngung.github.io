@@ -3,7 +3,7 @@ layout: distill
 title: 소성 유동법칙
 description: 변형률 분해, 연관 유동법칙(normality), 소성승수와 결정 슬립 기반 유동
 target: 학부 3학년
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule/
 featured: true
 prerequisite: 소성 항복, 선형 탄성, 주응력과 편차응력
 toc: false
@@ -27,23 +27,23 @@ authors:
 * TOC
 {:toc}
 
-# 1. 12장에서 13장으로
+# 1. 항복조건에서 유동법칙으로
 
-[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)에서는
+[12장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)에서는
 항복함수 $f(\boldsymbol\sigma)=\sigma_{eq}(\boldsymbol\sigma)-\sigma^Y$의 일반적인 틀을 정의하고,
-[12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)에서는
+[13장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_yield_criteria.md)에서는
 이를 Tresca와 von Mises 항복조건에 적용했다.
 $f<0$이면 탄성 영역, $f=0$이면 항복면 위라고 구분했다.
-그러나 12-1장의 7.3절에서 강조했듯이 항복조건은 **소성변형이 가능한 경계**만 정해 줄 뿐,
+그러나 12장의 7.2절에서 강조했듯이 항복조건은 **소성변형이 가능한 경계**만 정해 줄 뿐,
 항복면 위의 응력 상태에서 소성변형률이 어느 방향으로 얼마나 생기는지는 알려 주지 않는다.
 이 강의의 목적은 바로 그 빈칸을 채우는 것이다.
 
 | 질문 | 답하는 법칙 | 다루는 곳 |
 |---|---|---|
-| 어떤 응력 상태에서 소성변형이 시작되는가? | 항복조건 | 12-1·12-2장 |
+| 어떤 응력 상태에서 소성변형이 시작되는가? | 항복조건 | 12·13장 |
 | 소성변형률은 **어느 방향**으로 생기는가? | **유동법칙** | 4–5절 |
 | 소성변형률은 **얼마나** 생기는가? | 소성승수 $d\lambda$ | 6절 |
-| 소성변형이 진행되면 항복응력은 어떻게 달라지는가? | 경화법칙 | 15장 |
+| 소성변형이 진행되면 항복응력은 어떻게 달라지는가? | 경화법칙 | 16장 |
 
 먼저 전체 변형률을 탄성과 소성으로 나누고(2–3절),
 항복함수의 응력에 대한 그래디언트 (gradient), 즉 항복면의 법선방향으로
@@ -197,7 +197,7 @@ $d\boldsymbol\varepsilon^{pl}$이 변형률(무차원)이 되려면 $d\lambda$�
 
 ## 4.2. 기하학적 의미: 항복면에 수직인 방향
 
-12장의 7.2절에서 항복면 $f=0$을 응력 공간에서 탄성 영역의 경계로 정의했다.
+12장의 7.1절에서 항복면 $f=0$을 응력 공간에서 탄성 영역의 경계로 정의했다.
 응력공간에서 스칼라 함수 $f$의 응력에 대한 그래디언트
 $\partial f/\partial\boldsymbol\sigma$는 $f$가 가장 빨리 증가하는 방향이다.
 따라서 항복면에 수직이면서 바깥쪽을 향하는 법선방향이 된다.
@@ -207,7 +207,7 @@ $\partial f/\partial\boldsymbol\sigma$는 $f$가 가장 빨리 증가하는 방�
 
 ![평면응력 주응력 공간의 von Mises 항복면과 일축 인장, 평면변형, 등2축 인장, 순수전단 상태에서 항복면에 수직인 바깥쪽을 가리키는 소성변형률 증분 방향](/assets/img/lecture_notes/metal_plasticity/flow_rule_normality.png){: style="width: 1000px; max-width: 100%; height: auto;"}
 
-그림은 12장 7.2절과 같이 $\sigma_3=0$인 평면응력 단면을 보여 준다.
+그림은 12장 7.1절과 같이 $\sigma_3=0$인 평면응력 단면을 보여 준다.
 일축 인장 $A$에서는 $d\boldsymbol\varepsilon^{pl}\propto(1,-\tfrac12,-\tfrac12)$이므로 가로 방향이 줄어든다.
 평면변형 $B$에서는 방향 2의 소성변형률이 0이다.
 등2축 인장 $C$에서는 평면 내 두 방향이 늘어나고 두께가 줄어들며,
@@ -227,15 +227,15 @@ $$
 f\leq0,\qquad d\lambda\geq0,\qquad f\,d\lambda=0
 $$
 
-첫째 조건은 12장 7.2절에서 $f>0$을 "허용되지 않는 상태"라고 한 것을 수식으로 쓴 것이다.
+첫째 조건은 12장 7.1절에서 $f>0$을 "허용되지 않는 상태"라고 한 것을 수식으로 쓴 것이다.
 셋째 조건은 $f<0$이면 $d\lambda=0$이고, $d\lambda>0$이면 반드시 $f=0$이라는 뜻이다.
 즉 소성변형은 응력이 항복면 위에 있을 때만 진행된다.
 세 경우를 정리하면 다음과 같다.
 
 | 상태 | $f$ | $d\lambda$ | 거동 |
 |---|---|---|---|
-| 탄성 영역 | $f<0$ | $0$ | 탄성 (12장 7.2절의 "항복면 내부") |
-| 항복면 위, 소성변형 없음 | $f=0$ | $0$ | 응력이 항복면에 머무르거나, 하중을 줄여 항복면 내부로 이동 (12장 7.3절) |
+| 탄성 영역 | $f<0$ | $0$ | 탄성 (12장 7.1절의 "항복면 내부") |
+| 항복면 위, 소성변형 없음 | $f=0$ | $0$ | 응력이 항복면에 머무르거나, 하중을 줄여 항복면 내부로 이동 (12장 7.2절) |
 | 항복면 위, 소성변형 진행 | $f=0$ | $>0$ | 하중을 계속 증가시켜 소성변형이 진행됨 |
 
 ![파란 실선 화살표는 P, Q, R에서의 응력 증분, 빨간 점선 화살표는 Q와 일축 인장점 A에서의 소성변형률 증분을 나타낸다.](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions.png){: style="width: 1000px; max-width: 100%; height: auto;"}
@@ -298,7 +298,7 @@ $Q$와 $A$의 빨간 점선은 두께 방향 성분을 갖는다는 점을 여�
 
 ## 5.1. 방향: 편차응력
 
-12장의 8절에서 von Mises 등가응력을 $\sigma^{VM}=\sqrt{\tfrac32\boldsymbol s:\boldsymbol s}$로 정의했다.
+13장의 3.2절에서 von Mises 등가응력을 $\sigma^{VM}=\sqrt{\tfrac32\boldsymbol s:\boldsymbol s}$로 정의했다.
 항복함수는 $f=\sigma^{VM}-\sigma^Y$이며, 주응력으로 쓰면 다음과 같다.
 
 $$
@@ -341,13 +341,13 @@ $$
 
 소성변형에서는 부피가 변하지 않는다(비압축성).
 정수압 응력은 $\boldsymbol s=\boldsymbol 0$이므로 $d\boldsymbol\varepsilon^{pl}=\boldsymbol 0$이며,
-12장의 문제 2에서 정수압 응력이 항복을 일으키지 않았던 것과 같은 이유이다.
+13장의 문제 1에서 정수압 응력이 항복을 일으키지 않았던 것과 같은 이유이다.
 따라서 부피 변화는 탄성변형에서만 생기며,
 탄성변형률이 작은 금속에서는 큰 소성변형 중의 부피 변화를 무시할 수 있다.
 
 ## 5.3. 크기: $d\lambda$는 등가 소성변형률 증분
 
-14장에서 다룰 등가 소성변형률 증분은 다음과 같이 정의된다.
+15장에서 다룰 등가 소성변형률 증분은 다음과 같이 정의된다.
 
 $$
 d\bar\varepsilon^{pl}=\sqrt{\tfrac23\,d\boldsymbol\varepsilon^{pl}:d\boldsymbol\varepsilon^{pl}}
@@ -364,7 +364,7 @@ $$
 
 를 얻는다.
 즉 von Mises 연관 유동법칙에서 소성승수는 곧 **등가 소성변형률 증분**이다.
-덕분에 일축 시험에서 구한 경화곡선(15장)을 다축 응력 상태에도 같은 척도로 적용할 수 있다.
+덕분에 일축 시험에서 구한 경화곡선(16장)을 다축 응력 상태에도 같은 척도로 적용할 수 있다.
 
 ## 5.4. 예제
 
@@ -381,7 +381,7 @@ $$
 \end{bmatrix}
 $$
 
-이면 12장 9.2절에서 $\sigma_m=\sigma/3$, $\sigma^{VM}=\sigma$이고,
+이다. 13장 3.1–3.2절의 방법을 적용하면 $\sigma_m=\sigma/3$, $\sigma^{VM}=\sigma$이고,
 
 $$
 [\boldsymbol s]=
@@ -415,7 +415,7 @@ $$
 
 ### 예제 2. 등2축 인장 $(100,100,0)\,\mathrm{MPa}$
 
-12장 문제 4의 상태이다. $\sigma_m=200/3$, $\boldsymbol s=(100/3,\,100/3,\,-200/3)$, $\sigma^{VM}=100\,\mathrm{MPa}$이므로
+13장 문제 3의 첫 번째 상태와 같은 등2축 인장이며, 여기서는 인장응력이 각각 $100\,\mathrm{MPa}$이다. $\sigma_m=200/3$, $\boldsymbol s=(100/3,\,100/3,\,-200/3)$, $\sigma^{VM}=100\,\mathrm{MPa}$이므로
 
 $$
 d\boldsymbol\varepsilon^{pl}=d\lambda\,\frac32\frac{\boldsymbol s}{100}=d\lambda\,(0.5,\;0.5,\;-1)
@@ -427,7 +427,7 @@ $\sigma_3=0$이라고 해서 $d\varepsilon_3^{pl}=0$인 것은 아니다.
 
 ### 예제 3. 순수전단 $\sigma_{12}=\tau$
 
-12장 9.5절에서 $\sigma^{VM}=\sqrt3\,\tau$였고, 순수전단에서는 $\boldsymbol s=\boldsymbol\sigma$이므로
+13장 3.5절에서 $\sigma^{VM}=\sqrt3\lvert\tau\rvert$였고, 순수전단에서는 $\boldsymbol s=\boldsymbol\sigma$이므로
 
 $$
 d\varepsilon_{12}^{pl}=d\lambda\frac32\frac{\tau}{\sqrt3\tau}=\frac{\sqrt3}{2}d\lambda,
@@ -466,7 +466,7 @@ $$
 
 이다. $\sigma^{VM}=\sigma^Y$에서 $\sigma_1=2\sigma^Y/\sqrt3\approx1.155\,\sigma^Y$를 얻는다.
 한 방향의 소성변형이 구속되면 일축 인장보다 높은 응력에서 항복한다는 뜻이며,
-12장의 비례하중 항복배율 계산과 같은 방법으로 확인할 수 있다.
+13장 4.3절의 비례하중 항복배율 계산과 같은 방법으로 확인할 수 있다.
 
 ## 5.5. Tresca와 유동법칙
 
@@ -482,7 +482,7 @@ Tresca 항복면은 육각형의 모서리를 가지므로 모서리에서는 �
 항복함수의 응력에 대한 그래디언트, 즉 항복면의 바깥쪽 법선을
 $\boldsymbol n=\partial f/\partial\boldsymbol\sigma$로 두고,
 항복응력의 증가를 $d\sigma^Y=H\,d\lambda$로 쓴다.
-$H$는 경화 정도를 나타내는 계수로, 15장에서 구체적으로 다룬다.
+$H$는 경화 정도를 나타내는 계수로, 16장에서 구체적으로 다룬다.
 일관성 조건은 다음과 같다.
 
 $$
@@ -517,7 +517,7 @@ $$
 
 경화가 없으면($H=0$) $E_t=0$이 되어 항복응력이 더 이상 오르지 않는다.
 경화가 있으면 $H>0$이므로 $E_t$는 $E$보다 작지만 0은 아니다.
-한편 소성일 $dW^{pl}=\boldsymbol\sigma:d\boldsymbol\varepsilon^{pl}=\sigma^{VM}d\bar\varepsilon^{pl}$은 14장에서 다룬다.
+한편 소성일 $dW^{pl}=\boldsymbol\sigma:d\boldsymbol\varepsilon^{pl}=\sigma^{VM}d\bar\varepsilon^{pl}$은 15장에서 다룬다.
 이 식은 연관 유동에서 $\boldsymbol\sigma:\partial\sigma^{VM}/\partial\boldsymbol\sigma=\sigma^{VM}$이기 때문에 성립한다.
 
 # 7. 전위 슬립과 Schmid 법칙
@@ -685,8 +685,8 @@ $d\boldsymbol\varepsilon^{pl}=\sum_s d\gamma^s\,\boldsymbol m^s$의 꼴이 되�
 
 항복조건, 유동법칙, 경화법칙은 각각 다른 역할을 한다.
 이 강의에서는 소성변형률의 방향과 크기($d\lambda$)가 어떻게 정해지는지 다루었다.
-다음 [소성일](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)에서는 소성변형 중에 소모되는 일과 등가 변형률을 다루고,
-15장에서는 소성변형이 진행됨에 따라 $\sigma^Y$가 어떻게 변하는지(경화)를 다룬다.
+다음 [소성일](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_plastic_work.md)에서는 소성변형 중에 소모되는 일과 등가 변형률을 다루고,
+16장에서는 소성변형이 진행됨에 따라 $\sigma^Y$가 어떻게 변하는지(경화)를 다룬다.
 
 # 13. 연습 문제
 
@@ -717,7 +717,7 @@ d lambda는 소성변형률 증분의 크기를 정한다.
 ## 문제 3
 
 세 조건 $f\le0,\ d\lambda\ge0,\ f\,d\lambda=0$에 따라
-(a) $f<0$, (b) $f=0$이고 하중을 계속 증가시키는 경우, (c) $f=0$에서 하중을 줄이는 경우 $d\lambda$의 값을 쓰고 12장 7.3절과 연결하여 설명하라.
+(a) $f<0$, (b) $f=0$이고 하중을 계속 증가시키는 경우, (c) $f=0$에서 하중을 줄이는 경우 $d\lambda$의 값을 쓰고 12장 7.2절과 연결하여 설명하라.
 
 <!--
 풀이와 해답:
@@ -932,4 +932,4 @@ $\boldsymbol s:\boldsymbol I=\operatorname{tr}(\boldsymbol s)=0$ 때문에 사�
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_yield_criteria.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_plastic_work.md)

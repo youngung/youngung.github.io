@@ -3,7 +3,7 @@ layout: distill
 title: 압연의 기초
 description: 압연공정의 기하학, 변형, 마찰과 하중
 target: 3학년 1학기
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_18_rolling/
 featured: true
 prerequisite: 응력과 변형률, 변형경화, 소성일
 toc: false
@@ -153,7 +153,7 @@ $$
 \varepsilon_3=-\varepsilon_1
 $$
 
-로 나타낼 수 있다. 이때 [von Mises 동등변형률](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)은
+로 나타낼 수 있다. 이때 [von Mises 동등변형률](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_plastic_work.md)은
 
 $$
 \boxed{
@@ -644,4 +644,4 @@ F = 200 x 300 x 15 = 900000 N = 0.9 MN이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_necking.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_17_necking.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md)

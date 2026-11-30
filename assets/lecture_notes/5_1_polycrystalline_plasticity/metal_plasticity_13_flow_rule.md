@@ -29,67 +29,55 @@ authors:
 
 # 1. 영구 변형 (permanent deformation)
 
-- 경화가 없는 탄소성 거동 재료의 stress vs. strain 곡선:
+[12장](/assets/lecture_notes/5_1_polycrystalline_plasticity/metal_plasticity_12_plastic_yield.md)의 항복조건은
+탄성 영역의 경계를 정한다. 이 장에서는 항복점에서 소성변형률이 어느 방향으로 얼마나 증가하는지 살펴보고,
+이를 결정립에서 여러 슬립계가 만드는 소성변형과 연결한다.
 
+아래는 경화가 없는 일축 탄소성 재료의 응력–변형률 곡선이다.
+처음에는 기울기 $E$를 따라 응력이 증가하다가 $\sigma^Y$에 도달하면 일정한 응력에서 변형이 계속된다.
+제하하면 탄성분은 회복되고, 응력이 0이 된 뒤에도 그림의 $\varepsilon_P$만큼 소성변형률이 남는다.
 
-<img src="/assets/lecture_notes/3_1_metal_plasticity/elasto-plastic.jpeg" alt="흰색 배경의 응력-변형률 그래프. 세로축은 응력, 가로축은 변형률을 나타내며, 곡선은 초기의 직선 탄성 구간을 지나 항복점에 도달한 뒤 거의 수평인 소성 변형 구간으로 이어진다. 그래프에는 탄성 및 소성 거동의 구분이 표시되어 있다." width="400"/>
-
-- 탄성변형은 하중을 제거하면 회복되지만 소성변형은 영구적으로 남는다.
-  단순한 일축 탄소성 모델에서는 $|\sigma|=\sigma_y$에 도달할 때 소성변형이 시작된다.
+<img src="https://youngung.github.io/assets/lecture_notes/3_1_metal_plasticity/elasto-plastic.jpeg" alt="완전소성 재료의 일축 응력–변형률 곡선. 제하 후 남는 소성변형률을 표시한 그림." width="400" style="max-width: 100%; height: auto;" />
 
 # 2. 변형률 분해
 
-- 전체 변형률은 탄성 변형률과 소성 변형률의 '합'으로 이해된다.
+미소변형률을 가정하면, 소성변형이 시작된 뒤에도 존재하는 탄성분과 영구적으로 남는 소성분을 더해
+전체 변형률을 구한다. 증분 또는 시간 변화율에도 같은 가산분해를 적용한다.
 
 $$
-\varepsilon=\varepsilon^{el}+\varepsilon^{pl}
+\boldsymbol\varepsilon
+=\boldsymbol\varepsilon^{el}+\boldsymbol\varepsilon^{pl},
+\qquad
+d\boldsymbol\varepsilon
+=d\boldsymbol\varepsilon^{el}+d\boldsymbol\varepsilon^{pl}.
 $$
 
-- 텐서의 경우에도 마찬가지
-
-$$
-\boldsymbol{\varepsilon}=\boldsymbol{\varepsilon}^{el}+\boldsymbol{\varepsilon}^{pl}
-$$
+변형률 증분이 주어진 계산에서는 유동법칙으로 소성분을 정하고,
+전체 증분에서 그 값을 빼서 탄성분을 얻는다.
 
 # 3. Hooke 법칙
-- 탄성 변형률은 Hooke 법칙 따른다
+
+응력은 탄성변형률에 Hooke 법칙으로 연결된다.
+탄성계수 텐서 $\boldsymbol E$가 일정하면 응력 증분에도 같은 관계가 성립한다.
 
 $$
-\boldsymbol{\sigma} = \boldsymbol{E}:\boldsymbol{\varepsilon}^{el}
+\boldsymbol\sigma=\boldsymbol E:\boldsymbol\varepsilon^{el},
+\qquad
+d\boldsymbol\sigma
+=\boldsymbol E:(d\boldsymbol\varepsilon-d\boldsymbol\varepsilon^{pl}).
 $$
 
-$$
-\sigma_{ij} =\sum_{k=1}^3\sum_{l=1}^3 E_{ijkl}\varepsilon^{el}_{kl} \text{ with }\ \ i=1,2,3 \ \ \ j=1,2,3
-$$
+일축에서 $E=200\,\mathrm{GPa}$, $\sigma=250\,\mathrm{MPa}$,
+$\varepsilon=0.006$이면 $\varepsilon^{el}=\sigma/E=0.00125$이고
+$\varepsilon^{pl}=0.006-0.00125=0.00475$이다. 탄성적으로 완전히 제하하면
+$0.00125$가 회복되고 $0.00475$가 남는다.
 
 # 4. 유동법칙 (flow rule)
 
-- 소성 변형률의 변화는 flow rule을 따른다.
-
-- 가장 널리 활용되는 flow rule은, 'normality' rule (혹은 associated flow rule)이다.
-
-$$
-d\boldsymbol{\varepsilon}^{pl}=d\lambda\frac{\partial f}{\partial\boldsymbol{\sigma}}
-$$
-
-$$
-f: \text{ yield function and plastic potential},\qquad
-d\lambda: \text{ plastic multiplier increment}
-$$
-
-- 소성 변형률 텐서 increment(즉 $d\boldsymbol\varepsilon^{pl}$)의 방향은 $\frac{\partial f}{\partial \boldsymbol\sigma}$가 결정하고, 그 크기($|d\boldsymbol\varepsilon^{pl}|$)는 $d\lambda$가 결정한다.
-
-- 주응력 공간에서 위는 아래와 같이 표현된다.
-
-$$
-d{\varepsilon}^{pl}_i=d\lambda\frac{\partial f}{\partial{\sigma_i}} \text{ with } i=1,2,3
-$$
-
-- Von mises 등가 응력값을 plastic potential에 활용한다면
-
-$$
-f=\sqrt{\frac{1}{2}\bigg((\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\bigg)}-\sigma^Y
-$$
+유동법칙은 현재 응력 상태에서 소성변형률 증분을 정하는 관계다.
+연관 유동법칙에서는 항복함수 $f$의 응력에 대한 기울기가 방향을 정하고,
+소성승수 증분 $d\lambda$가 그 방향으로 발생하는 소성변형의 크기를 조절한다.
+주응력 좌표에서는 $d\varepsilon_i^{pl}=d\lambda\,\partial f/\partial\sigma_i$로 쓸 수 있다.
 
 ## 4.1. 연관 유동법칙과 항복면의 법선방향
 
@@ -155,6 +143,26 @@ $$
 그림의 빨간 점선은 방향 1의 신장과 방향 2의 수축을 보여 준다.
 그림의 두 축에 포함되지 않은 방향 3에서도 방향 2와 같은 수축이 생긴다.
 
+**3차원 주응력 공간에서 본 네 응력점.** 아래 그림의 주황색 타원은 von Mises 항복 원통과
+$\sigma_3=0$ 평면의 교선이다. 위 평면 그림의 $P$, $Q$, $R$, $A$를 이 단면에 그대로 표시했다.
+
+![von Mises 항복 원통과 평면응력 단면의 네 응력점. 파란 실선은 P, Q, R에서의 응력 증분이고 빨간 점선은 Q와 A에서의 소성변형률 증분이다.](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions_3d.png){: style="width: 800px; max-width: 100%; height: auto;"}
+
+- **$P$와 $R$.** $P$는 원통 내부에서 탄성적으로 움직이고, $R$은 항복면에서 원통 안쪽으로 제하한다. 두 점 모두 소성변형률 증분은 0이다.
+- **$Q$.** 항복면이 고정된 경우, 파란 화살표는 타원의 접선 방향 $(-1,1,0)$을 가리킨다. 빨간 화살표는 원통의 바깥쪽 법선 방향 $(1,1,-2)$을 가리킨다. 평면 내 두 방향으로 늘어나고 두께 방향으로 줄어든다.
+- **$A$.** 응력 증분은 0이고, 빨간 화살표는 원통의 바깥쪽 법선 방향 $(2,-1,-1)$을 가리킨다. 인장 방향으로 늘어나면서 두 횡방향으로 수축한다.
+
+파란 화살표는 모두 $d\sigma_3=0$인 평면 안에 있다.
+빨간 화살표는 소성변형률 증분의 **방향**을 같은 좌표축에 겹쳐 그린 것으로,
+$Q$와 $A$에서 모두 $d\varepsilon_3^{pl}<0$이다.
+즉 두께 방향 응력이 0인 평면응력 상태에서도 두께 방향의 소성변형은 생길 수 있다.
+
+아래 회전 그림에서는 네 응력점과 화살표를 고정하고 보는 방향만 바꾼다.
+주황색 평면응력 단면과 비교하면 파란 실선은 단면 안에 있고,
+$Q$와 $A$의 빨간 점선은 두께 방향 성분을 갖는다는 점을 여러 각도에서 확인할 수 있다.
+
+![von Mises 항복 원통을 한 바퀴 돌려 보며 평면응력 단면의 P, Q, R, A와 응력 및 소성변형률 증분의 방향을 비교하는 애니메이션](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions_rotation.gif){: style="width: 800px; max-width: 100%; height: auto;"}
+
 ## 4.3. von Mises 연관 유동법칙
 
 von Mises 항복함수
@@ -198,18 +206,62 @@ $$
 
 ## 4.4. 대표 응력상태의 유동방향
 
-- 일축 인장 $(\sigma,0,0)$:
-  $d\boldsymbol\varepsilon^{pl}propto(1,-1/2,-1/2)$이다. 축방향으로 늘어나면서
-  두 가로방향으로 같은 만큼 수축한다.
-- 등2축 인장 $(\sigma,\sigma,0)$:
-  $d\boldsymbol\varepsilon^{pl}\propto(1/2,1/2,-1)$이다. 두 면내 방향으로
-  늘어나고 두께방향으로 수축한다.
-- 순수전단 $\sigma_{12}=\tau$:
-  $d\varepsilon_{12}^{pl}=d\varepsilon_{21}^{pl}=d\lambda\,\operatorname{sgn}(\tau)/2$이며
-  공학소성전단변형률 증분은 $d\gamma^{pl}=d\lambda\,\operatorname{sgn}(\tau)$이다.
+4.1절 그림의 네 응력 상태에 $d\boldsymbol\varepsilon^{pl}=(3/2)d\lambda\,\boldsymbol s/\sigma^{VM}$을
+적용한다. 각 예제에서 응력은 항복면 위에 있고 소성변형이 진행된다고 가정한다.
 
-이 예들은 같은 항복면 위에서도 현재 응력상태에 따라 법선방향, 즉
-소성변형률 증분의 성분비가 달라짐을 보여 준다.
+### 일축 인장과 등2축 인장
+
+일축 인장 $A$에서 $\boldsymbol s$의 주성분은 $(\sigma/3)(2,-1,-1)$이고,
+등2축 인장 $C$의 주응력 $(\sigma,\sigma,0)$에 대응하는 편차응력의 주성분은
+$(\sigma/3)(1,1,-2)$이다. 두 상태 모두 $\sigma>0$이면 $\sigma^{VM}=\sigma$이므로
+
+$$
+\begin{aligned}
+A:\quad (d\varepsilon_1^{pl},d\varepsilon_2^{pl},d\varepsilon_3^{pl})
+&=d\lambda(1,-\tfrac12,-\tfrac12),\\
+C:\quad (d\varepsilon_1^{pl},d\varepsilon_2^{pl},d\varepsilon_3^{pl})
+&=d\lambda(\tfrac12,\tfrac12,-1).
+\end{aligned}
+$$
+
+예를 들어 $d\lambda=0.002$이면 일축 인장에서는 $(0.002,-0.001,-0.001)$,
+등2축 인장에서는 $(0.001,0.001,-0.002)$이다.
+두 상태 모두 면외 응력이 0이지만 면외 소성변형률은 음수다.
+
+### 순수전단
+
+$\sigma_{12}=\sigma_{21}=\tau\ne0$이고 다른 응력 성분이 0이면
+$\boldsymbol s=\boldsymbol\sigma$이고 $\sigma^{VM}=\sqrt3\lvert\tau\rvert$이다.
+따라서 텐서 전단변형률과 공학전단변형률의 소성 증분은 각각
+
+$$
+d\varepsilon_{12}^{pl}=d\varepsilon_{21}^{pl}
+=\frac{\sqrt3}{2}d\lambda\,\operatorname{sgn}(\tau),
+\qquad
+d\gamma_{12}^{pl}=\sqrt3\,d\lambda\,\operatorname{sgn}(\tau)
+$$
+
+이다. 수직 성분은 모두 0이다. 주응력 좌표에서는 인장 주방향으로 늘고
+압축 주방향으로 같은 양만큼 줄어든다. 이것이 그림의 순수전단점 $D$에서 보이는 방향이다.
+
+### 평면변형 인장
+
+평면응력 $\sigma_3=0$에서 방향 2의 소성변형이 구속된 $B$를 생각하자.
+$d\varepsilon_2^{pl}=0$이려면 $s_2=\sigma_2-(\sigma_1+\sigma_2)/3=0$이어야 하므로
+$\sigma_2=\sigma_1/2$이다. 이때 편차응력의 주성분은 $(\sigma_1/2,0,-\sigma_1/2)$이고,
+$\sigma_1>0$이면 $\sigma^{VM}=(\sqrt3/2)\sigma_1$이다. 따라서 항복점은
+
+$$
+(\sigma_1,\sigma_2,\sigma_3)
+=\sigma^Y(2/\sqrt3,1/\sqrt3,0)
+$$
+
+이다. 방향 2의 소성변형률이 0이어도 그 방향의 응력은 양수다.
+소성 체적변형이 없으므로 방향 1의 소성 신장만큼 방향 3에서 수축한다.
+
+**Tresca와의 비교.** 최대·최소 주응력이 각각 유일한 매끄러운 면에서는
+Tresca 연관 유동의 법선이 두 주응력 방향의 성분으로 정해진다.
+모서리에서는 양쪽 면의 바깥 법선을 비음수 계수로 조합한 방향이 가능하다.
 
 ## 4.5. 일관성 조건으로 소성승수 구하기 (심화)
 

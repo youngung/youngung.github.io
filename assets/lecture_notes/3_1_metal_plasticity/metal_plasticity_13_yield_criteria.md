@@ -30,7 +30,7 @@ authors:
 
 # 1. 두 항복조건을 비교하는 이유
 
-[12-1장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)에서는
+[12장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)에서는
 다축 응력텐서를 등가응력 $\sigma_{eq}$으로 환산하고, 이를 일축 항복응력 $\sigma^Y$와
 비교하여 항복을 판정하는 일반적인 틀을 배웠다. 이 장에서는 연성금속에 널리 사용하는
 [Tresca](https://en.wikipedia.org/wiki/Henri_Tresca)와 [von Mises](https://en.wikipedia.org/wiki/Richard_von_Mises) 항복조건을 각각 정의하고, 같은 응력 상태에 대한 두 예측을 비교한다.
@@ -221,7 +221,7 @@ $$
 
 ## 3.4. 주응력 공간에서 본 von Mises 항복면
 
-9.1절에서 응력을 평균응력 부분과 편차응력 부분으로 나누었다.
+3.1절에서 응력을 평균응력 부분과 편차응력 부분으로 나누었다.
 이 분해는 주응력 공간에서 다음과 같은 기하학적 의미를 갖는다.
 
 - 평균응력 부분 $\sigma_m\boldsymbol I$는 정수압 축 방향의 성분이다.
@@ -254,7 +254,7 @@ $$
 이므로, 정수압 축으로부터의 거리가 일정한 응력 상태들의 집합이다.
 따라서 3차원 주응력 공간의 항복면은 정수압 축을 중심으로 양쪽으로 무한히 이어지는 원통의 옆면이다.
 
-![von Mises 항복 원통과 정수압 축, 보라색 pi-plane의 원형 교선 및 주황색 sigma_3=0 평면의 타원형 교선. B와 Q는 7.2절의 평면응력 그림과 같은 응력 상태이다.](/assets/img/lecture_notes/metal_plasticity/von_mises_yield_surface_3d.png){: style="width: 1100px; max-width: 100%; height: auto;"}
+![von Mises 항복 원통과 정수압 축, 보라색 pi-plane의 원형 교선 및 주황색 sigma_3=0 평면의 타원형 교선. B와 Q는 12장 7.1절의 평면응력 그림과 같은 응력 상태이다.](/assets/img/lecture_notes/metal_plasticity/von_mises_yield_surface_3d.png){: style="width: 1100px; max-width: 100%; height: auto;"}
 
 정수압 축에 수직인 평면에서는 평균응력을 고정한 채 편차응력의 변화만 비교할 수 있다.
 이러한 단면을 **$\pi$-plane**이라고 부르며, 그림의 보라색 평면은 그중 원점을 지나도록
@@ -277,7 +277,7 @@ $$
 \sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=(\sigma^Y)^2.
 $$
 
-이 식은 7.2절의 2차원 그림에서 사용한 주황색 타원과 같다.
+이 식은 12장 7.1절의 2차원 그림에서 사용한 주황색 타원과 같다.
 두 그림의 $B,Q$는 각각 같은 응력 상태를 나타낸다.
 $\pi$-plane은 평균응력을 0으로 고정하지만, 평면응력 단면은 한 주응력 $\sigma_3$를 0으로 고정한다는 차이가 있다.
 
@@ -471,7 +471,7 @@ von Mises 조건에서는 기준 상태에서 두 응력 성분을 같은 비율
 - 두 조건은 일축 상태에서 같은 항복응력으로 보정되지만, 일반적인 다축 상태에서는 서로 다른 값을 예측할 수 있다.
 - 평면응력에서도 면외 주응력 0을 포함한 세 주응력과 3차원 편차응력을 사용한다.
 
-다음 [유동 법칙](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md)에서는
+다음 [유동 법칙](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_flow_rule.md)에서는
 항복조건을 바탕으로 소성변형률 증가의 방향과 크기를 기술한다.
 
 # 6. 연습 문제
@@ -645,4 +645,4 @@ von Mises에서 200/sqrt(4800)=2.887이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_flow_rule.md)

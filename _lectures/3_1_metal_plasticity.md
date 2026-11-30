@@ -37,16 +37,16 @@ authors:
 - [제9강 elasticity](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_09_elasticity.md)
 - [제10강 plane condition](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_10_plane_condition.md)
 - [제11강 좌표변환과 주응력의 기초](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_11_stress_transformation.md)
-- [제12-1강 항복조건의 기초](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-1_plastic_yield.md)
-- [제12-2강 Tresca와 von Mises 항복조건](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)
-- [제13강 flow rule](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md)
-- [제14강 소성일과 등가소성변형률](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md)
-- [제15강 Strain hardening](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_strain_hardening.md)
-- [제16강 Necking](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_necking.md)
-- [제17강 마찰과 윤활]
-- [제18강 rolling](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_18_rolling.md)
-- [제19강 압출/인발]
-- [제20강 판재성형 (굽힘/딥드로잉)]
+- [제12강 항복조건의 기초](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12_plastic_yield.md)
+- [제13강 Tresca와 von Mises 항복조건](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_yield_criteria.md)
+- [제14강 flow rule](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_flow_rule.md)
+- [제15강 소성일과 등가소성변형률](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_plastic_work.md)
+- [제16강 Strain hardening](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_strain_hardening.md)
+- [제17강 Necking](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_17_necking.md)
+- [제18강 마찰과 윤활]
+- [제19강 rolling](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_19_rolling.md)
+- [제20강 압출/인발]
+- [제21강 판재성형 (굽힘/딥드로잉)]
 
 ## 보충자료
 

@@ -3,7 +3,7 @@ layout: distill
 title: 변형경화
 description: 소성변형에 따른 금속의 유동응력 변화
 target: 3학년 1학기
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_strain_hardening/
 featured: true
 prerequisite: 응력과 변형률, 소성일
 toc: false
@@ -367,4 +367,4 @@ ln(sigma) = ln(K) + n ln(epsilon_pl)이다. 직선의 기울기는 n이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_necking.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_plastic_work.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_17_necking.md)

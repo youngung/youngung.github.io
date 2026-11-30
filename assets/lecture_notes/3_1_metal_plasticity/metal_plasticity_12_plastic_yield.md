@@ -337,10 +337,10 @@ $1,2$는 평면 내 두 주축을 구분하는 첨자이며, 이 그림에서는
 점 $P$는 항복 경계 안에 있고, 경로가 $B$ 또는 $Q$에 처음 닿으면 초기 항복의 경계에 도달한다.
 점 $C$는 현재 항복 경계의 바깥을 비교하기 위해 표시했으며, 점선은 실제 소성변형 중의 응력 경로가 아니다.
 주황색 곡선에는 8장의 von Mises 항복조건을 사용했으며,
-평면응력 항복궤적의 식과 3차원 항복면과의 관계는 9.4절에서 설명한다.
+평면응력 항복궤적의 식과 3차원 항복면과의 관계는 13장 3.4절에서 설명한다.
 
 이 그림은 항복면과 응력 경로의 개념을 먼저 보여주기 위해 von Mises 항복경계를 예로 사용했다.
-정수압 축, 편차응력, $\pi$-plane과 3차원 항복면의 관계는 von Mises 식을 유도한 뒤 9.4절에서 설명한다.
+정수압 축, 편차응력, $\pi$-plane과 3차원 항복면의 관계는 von Mises 식을 유도한 뒤 13장 3.4절에서 설명한다.
 
 ## 7.2. 항복면 위에 있다는 것과 소성변형이 증가한다는 것
 
@@ -349,7 +349,7 @@ $1,2$는 평면 내 두 주축을 구분하는 첨자이며, 이 그림에서는
 반면 하중을 계속 증가시키려는 경우에는 소성변형과 경화를 함께 고려해야 한다.
 
 항복조건은 **소성변형이 가능한 경계**를 정한다.
-소성변형률이 어느 방향으로 얼마나 증가하는지는 13장의 유동법칙과
+소성변형률이 어느 방향으로 얼마나 증가하는지는 14장의 유동법칙과
 이후에 다룰 경화법칙이 결정한다.
 
 
@@ -361,7 +361,7 @@ $1,2$는 평면 내 두 주축을 구분하는 첨자이며, 이 그림에서는
 - 항복함수 $f=\sigma_{eq}-\sigma^Y$에서 $f=0$이 항복의 경계다.
 - 응력공간의 한 점은 물체의 위치가 아니라 한 위치에서의 응력 상태를 뜻한다.
 
-다음 [12-2장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)에서는
+다음 [13장](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_yield_criteria.md)에서는
 이 일반론을 Tresca와 von Mises 항복조건에 적용하여 실제 등가응력과 항복 여부를 계산한다.
 
 # 9. 연습 문제
@@ -441,4 +441,4 @@ sigma_eq=230 MPa이면 f=30 MPa이므로 현재 항복면 외부이다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_11_stress_transformation.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_12-2_yield_criteria.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_11_stress_transformation.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_yield_criteria.md)

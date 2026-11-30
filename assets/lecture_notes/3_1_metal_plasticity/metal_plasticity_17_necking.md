@@ -3,7 +3,7 @@ layout: distill
 title: 네킹과 소성불안정
 description: 인장시험의 최대하중과 Considère 조건
 target: 3학년 1학기
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_necking/
 featured: true
 prerequisite: 응력과 변형률, 변형경화
 toc: false
@@ -405,4 +405,4 @@ d sigma / d epsilon > sigma일 때 하중이 증가한다.
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_strain_hardening.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_18_rolling.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_strain_hardening.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_19_rolling.md)

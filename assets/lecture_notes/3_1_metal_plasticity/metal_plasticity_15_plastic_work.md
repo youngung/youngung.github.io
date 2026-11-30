@@ -3,7 +3,7 @@ layout: distill
 title: 소성일과 등가소성변형률
 description: 응력 일률, 소성일과 von Mises 등가소성변형률
 target: 3학년 1학기
-permalink:
+permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_plastic_work/
 featured: true
 prerequisite: 응력과 변형률, 항복 조건, 유동법칙
 toc: false
@@ -265,7 +265,7 @@ d\boldsymbol\varepsilon^{pl}
 \sigma^{VM}=\sqrt{\frac32\boldsymbol s:\boldsymbol s}
 $$
 
-이다. 13장에서 확인했듯이 이때 $d\bar\varepsilon^{pl}=d\lambda$이다.
+이다. 14장에서 확인했듯이 이때 $d\bar\varepsilon^{pl}=d\lambda$이다.
 응력을 $\boldsymbol\sigma=\sigma_m\boldsymbol I+\boldsymbol s$로 분해하여
 소성일에 대입하면
 
@@ -401,4 +401,4 @@ von Mises 소성에서 정수압 응력이 소성일에 직접 기여하지 않�
 
 ---
 
-[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_15_strain_hardening.md)
+[이전 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_14_flow_rule.md) · [강의 목록](/_lectures/3_1_metal_plasticity.md) · [다음 강의](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_16_strain_hardening.md)
