@@ -93,6 +93,52 @@ $$
 
 이다. 작은 변형에서는 $\boldsymbol D=\dot{\boldsymbol\varepsilon}$이다.[^finite-work]
 
+**Voigt 표기로 구한 소성일.** 위의 일 증분에서 전체 변형률 증분 대신 소성변형률 증분을 사용하면
+단위 부피당 소성일 증분 $dw^{pl}$을 얻는다.
+[9장의 Voigt 표기](/assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_09_elasticity.md)에 따라
+독립 성분을 $11,22,33,23,13,12$ 순서로 배열한다.
+응력의 전단성분은 그대로 쓰고, 소성변형률에는 공학전단변형률 증분
+$d\gamma_{ij}^{pl}=2d\varepsilon_{ij}^{pl}$을 쓴다.
+
+$$
+[\boldsymbol\sigma]_{\mathrm V}
+=\begin{bmatrix}
+\sigma_{11}&\sigma_{22}&\sigma_{33}&\tau_{23}&\tau_{13}&\tau_{12}
+\end{bmatrix}^{\mathsf T},\qquad
+$$
+
+$$
+[d\boldsymbol\varepsilon^{pl}]_{\mathrm V}
+=\begin{bmatrix}
+d\varepsilon_{11}^{pl}&d\varepsilon_{22}^{pl}&d\varepsilon_{33}^{pl}&
+d\gamma_{23}^{pl}&d\gamma_{13}^{pl}&d\gamma_{12}^{pl}
+\end{bmatrix}^{\mathsf T}.
+$$
+
+두 6성분 벡터의 내적은 텐서의 이중내적과 같은 값을 준다.
+
+$$
+\boxed{
+dw^{pl}=\boldsymbol\sigma:d\boldsymbol\varepsilon^{pl}
+=[\boldsymbol\sigma]_{\mathrm V}^{\mathsf T}
+[d\boldsymbol\varepsilon^{pl}]_{\mathrm V}
+}.
+$$
+
+공학전단변형률에 들어 있는 계수 2가 텐서 성분합에서 전단 항이 두 번 등장하는 것을 반영한다.
+따라서 Voigt 벡터의 내적에서는 전단 항에 2를 한 번 더 곱할 필요가 없다.
+
+예를 들어 일정한 전단응력 $\tau_{12}=60\,\mathrm{MPa}$에서 텐서 소성전단변형률 성분
+$d\varepsilon_{12}^{pl}=0.002$가 생기고 나머지 독립 성분은 모두 0이라고 하자.
+이때 Voigt 변형률 벡터의 마지막 성분은 $d\gamma_{12}^{pl}=0.004$이므로
+
+$$
+dw^{pl}=60\,\mathrm{MPa}\times0.004
+=0.24\,\mathrm{MJ/m^3}.
+$$
+
+텐서식에서 $12$와 $21$ 항의 기여를 더한 $2(60\,\mathrm{MPa})(0.002)$와 같은 값이다.
+
 # 3. 탄성일과 소성일
 
 작은 변형의 가산분해
