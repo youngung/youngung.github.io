@@ -92,7 +92,7 @@ y = np.array([-1.5, -0.5, 0.5, 1.5])
 X, Y = np.meshgrid(x, y)
 U = -0.25 * Y
 V = 0.25 * X
-magnitude = np.hypot(U, V)
+magnitude = np.hypot(U, V) ## sqrt(U^2 + V^2)
 print(X.shape, Y.shape, U.shape, V.shape)  # 모두 (4, 5)
 
 fig, ax = plt.subplots(figsize=(6.3, 4.9), constrained_layout=True)
