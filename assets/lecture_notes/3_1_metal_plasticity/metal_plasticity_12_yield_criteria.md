@@ -413,15 +413,36 @@ $$
 \boxed{\alpha_Y=\frac{\sigma^Y}{\sigma_{eq}(\boldsymbol\sigma_0)}}.
 $$
 
-10.1절의 응력행렬을 기준 상태로 사용하면
+**계산 예제.** 4.1절의 평면응력 상태를 $\alpha=1$의 기준으로 삼고,
+일축 항복응력은 $\sigma^Y=100\,\mathrm{MPa}$로 둔다.
+$\alpha=0$에서 시작하여 인장응력과 전단응력을 함께 늘린다.
 
 $$
-\alpha_Y^{\mathrm{Tresca}}=\frac{100}{100}=1,
-\qquad
-\alpha_Y^{VM}=\frac{100}{\sqrt{9100}}\simeq1.048.
+[\boldsymbol\sigma(\alpha)]
+=\alpha\begin{bmatrix}80&30&0\\30&0&0\\0&0&0\end{bmatrix}\,\mathrm{MPa}.
 $$
 
-이는 응력성분의 비율이 유지되는 비례하중에서의 결과다.
+예를 들어 $\alpha=0.5$에서는 $(\sigma_{11},\sigma_{12})=(40,15)\,\mathrm{MPa}$이고,
+$\alpha=1$에서는 $(80,30)\,\mathrm{MPa}$이다.
+두 성분의 비 $\sigma_{12}/\sigma_{11}=3/8$은 $\alpha>0$에서 일정하므로
+응력점은 원점에서 기준 응력점을 향하는 직선을 따라 움직인다.
+
+1. **Tresca 조건.** 세 주응력은 $(90\alpha,0,-10\alpha)\,\mathrm{MPa}$이다.
+   최대 주응력과 최소 주응력의 차가 $100\alpha\,\mathrm{MPa}$이므로
+   $100\alpha_Y^{\mathrm{Tresca}}=100$에서 $\alpha_Y^{\mathrm{Tresca}}=1$이다.
+   항복을 시작할 때 $(\sigma_{11},\sigma_{12})=(80,30)\,\mathrm{MPa}$이다.
+2. **von Mises 조건.** 평면응력 식에 두 성분을 대입하면
+   $\sigma^{VM}(\alpha)=\sqrt{(80\alpha)^2+3(30\alpha)^2}
+   =\alpha\sqrt{9100}\,\mathrm{MPa}$이다.
+   따라서 $\alpha_Y^{VM}=100/\sqrt{9100}\simeq1.048$이고,
+   항복을 시작할 때 $(\sigma_{11},\sigma_{12})\simeq(83.86,31.45)\,\mathrm{MPa}$이다.
+
+기준 상태인 $\alpha=1$에서 Tresca는 이미 항복면에 도달하지만, von Mises 등가응력은
+$95.39\,\mathrm{MPa}$이므로 아직 탄성 영역에 있다.
+von Mises 조건에서는 기준 상태에서 두 응력 성분을 같은 비율로 약 $4.8\,\%$
+더 높였을 때 처음 항복한다. 두 배율은 같은 비례 경로에서 각 모델의
+항복면과 처음 만나는 지점을 나타낸다.
+
 하중 변화에 따라 응력성분의 비율이 바뀌거나 소성변형으로 응력이 재분배되면
 한 번 계산한 배율을 그대로 사용할 수 없다.
 정수압 상태처럼 $\sigma_{eq}=0$이면 이 식으로 유한한 항복배율을 구할 수 없다.
@@ -552,6 +573,8 @@ von Mises 등가응력=sqrt(60^2+3(20)^2)=sqrt(4800)=69.28 MPa이다.
 초기 항복배율은 Tresca에서 200/sqrt(5200)=2.774,
 von Mises에서 200/sqrt(4800)=2.887이다.
 -->
+
+## 각주
 
 [^j2-derivation]: **편차응력의 두 번째 불변량 유도.** 일반적인 2계 텐서
   $\boldsymbol A$ 의 두 번째 불변량은

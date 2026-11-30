@@ -221,7 +221,7 @@ Tresca와 von Mises 항복면은 모두 볼록하다.
 
 ## 4.3. 소성변형이 진행되는 조건
 
-속도 비의존 소성모델에서는 다음 세 조건을 동시에 만족해야 한다.
+속도 비의존(rate-independent) 소성모델에서는 다음 세 조건을 동시에 만족해야 한다.
 
 $$
 f\leq0,\qquad d\lambda\geq0,\qquad f\,d\lambda=0
@@ -238,7 +238,12 @@ $$
 | 항복면 위, 소성변형 없음 | $f=0$ | $0$ | 응력이 항복면에 머무르거나, 하중을 줄여 항복면 내부로 이동 (12장 7.3절) |
 | 항복면 위, 소성변형 진행 | $f=0$ | $>0$ | 하중을 계속 증가시켜 소성변형이 진행됨 |
 
-![항복면 내부의 점 P, 항복면 위에서 소성변형이 진행되는 점 Q, 항복면 위에서 하중을 줄이는 점 R의 응력 경로와 소성승수](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions.png){: style="width: 1000px; max-width: 100%; height: auto;"}
+![파란 실선 화살표는 P, Q, R에서의 응력 증분, 빨간 점선 화살표는 Q와 일축 인장점 A에서의 소성변형률 증분을 나타낸다.](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions.png){: style="width: 1000px; max-width: 100%; height: auto;"}
+
+파란 실선 화살표는 응력 증분 $d\boldsymbol\sigma$, 빨간 점선 화살표는 소성변형률 증분 $d\boldsymbol\varepsilon^{pl}$의 방향이다.
+그림처럼 항복면이 고정되어 있으면, 소성변형이 진행되는 점 $Q$에서 응력 증분은 항복면의 접선 방향이고
+연관 유동에 따른 소성변형률 증분은 바깥쪽 법선 방향이다.
+점 $P$와 $R$에서는 소성변형률 증분이 0이다.
 
 그림의 $Q$와 $R$은 모두 항복면 위에 있지만 하중을 어떻게 바꾸느냐에 따라 거동이 달라진다.
 $Q$에서 하중을 계속 증가시키면 소성변형이 진행되어 $d\lambda>0$이다.
@@ -247,6 +252,27 @@ $Q$에서 하중을 계속 증가시키면 소성변형이 진행되어 $d\lambd
 소성변형이 계속 진행되는 동안에는 갱신된 응력도 항복면 위에 머물러야 한다.
 이 요구를 **일관성(consistency) 조건** $df=0$이라고 하며,
 이 조건으로부터 $d\lambda$의 크기가 정해진다(6절).
+
+
+**일축 인장점 $A$에서의 횡방향 수축.** 방향 1로만 당기고 옆면이 자유로우면,
+항복 시 주응력은 $(\sigma_1,\sigma_2,\sigma_3)=(\sigma^Y,0,0)$이다.
+그림처럼 항복면을 고정한 완전소성 모델에서는 일축 인장 변형을 계속 가해도 응력이 이 점에 머무르므로
+$d\boldsymbol\sigma=0$이지만, $d\lambda>0$이어서 소성변형은 계속된다.
+
+von Mises 연관 유동에서 소성변형률 증분의 방향은 평균응력을 뺀 편차응력이 정한다.
+이때 평균응력이 $\sigma^Y/3$이므로 편차응력의 주성분은
+$(2\sigma^Y/3,-\sigma^Y/3,-\sigma^Y/3)$이고, 따라서
+
+$$
+(d\varepsilon_1^{pl},d\varepsilon_2^{pl},d\varepsilon_3^{pl})
+= d\lambda\,(1,-\tfrac12,-\tfrac12).
+$$
+
+방향 1로 늘어날 때 두 횡방향은 대칭이므로 같은 양만큼 줄어든다.
+각 횡방향 수축량이 축방향 신장량의 절반이어서 세 소성변형률 증분의 합은 0이고,
+소성변형으로 인한 체적 변화도 0이다.
+그림의 빨간 점선은 방향 1의 신장과 방향 2의 수축을 보여 준다.
+그림의 두 축에 포함되지 않은 방향 3에서도 방향 2와 같은 수축이 생긴다.
 
 # 5. von Mises 연관 유동법칙
 
@@ -283,7 +309,7 @@ $$
 $$
 
 소성변형률 증분은 **편차응력 $\boldsymbol s$와 같은 방향**이며, 이를 Lévy–Mises 유동법칙이라고도 한다.
-평균응력이 아니라 편차응력의 모양이 소성변형의 방향을 정한다는 뜻이다.
+평균응력을 제외한 편차응력이 소성변형의 방향을 정한다는 뜻이다.
 
 ## 5.2. 소성변형은 부피를 바꾸지 않는다
 
@@ -294,7 +320,7 @@ $$
 $$
 
 소성변형에서는 부피가 변하지 않는다(비압축성).
-정수압 응력은 $\boldsymbol s=0$이므로 $d\boldsymbol\varepsilon^{pl}=0$이며,
+정수압 응력은 $\boldsymbol s=\boldsymbol 0$이므로 $d\boldsymbol\varepsilon^{pl}=\boldsymbol 0$이며,
 12장의 문제 2에서 정수압 응력이 항복을 일으키지 않았던 것과 같은 이유이다.
 따라서 부피 변화는 탄성변형에서만 생기며,
 탄성변형률이 작은 금속에서는 큰 소성변형 중의 부피 변화를 무시할 수 있다.
@@ -548,7 +574,7 @@ $\pm$ 방향을 각각 세면 fcc의 12개 슬립계에서 24개의 평면이 �
 $M$은 Taylor 인자이다(방향이 무작위인 fcc 다결정에서 약 $3.06$).
 12장의 일축 항복응력이 재료의 조직과 시험 조건에 따라 달라지는 이유 중 하나이다.
 
-# 9. 속도 의존형 정식화
+# 9. 속도 의존형 정식화(formulation)
 
 위의 조건은 여러 슬립계가 같은 값에 동시에 도달할 수 있어 어느 슬립계가 활성화될지 정하기 어렵다.
 이를 더 유연하게 다루기 위해, 각 슬립계의 전단 변형률 속도를 분해전단응력과 임계분해전단응력의 **멱함수**로 표현하는 속도 의존형(viscoplastic) 정식화를 쓴다.
@@ -771,111 +797,113 @@ $\mathrm{sgn}(\tau^s)$가 필요한 이유를 설명하라.
 tr m=n·b=0이므로 슬립에 의한 소성변형률은 부피를 바꾸지 않는다.
 -->
 
+## 각주
+
 [^deviatoric-components]: **성분으로 확인하는 평균응력 항의 소거.**
     이를 응력으로 미분할 때, 편차응력 $\boldsymbol s$도 응력 $\boldsymbol\sigma$의
     함수라는 점을 고려해야 한다. 먼저 평균응력과 편차응력의 정의를 성분으로 쓰면
 
-    $$
-    \sigma_m=\frac13\sum_{k=1}^{3}\sigma_{kk},
-    \qquad s_{ij}=\sigma_{ij}-\sigma_m\delta_{ij},
-    \qquad \sum_{i=1}^{3}s_{ii}=0
-    $$
+$$
+\sigma_m=\frac13\sum_{k=1}^{3}\sigma_{kk},
+\qquad s_{ij}=\sigma_{ij}-\sigma_m\delta_{ij},
+\qquad \sum_{i=1}^{3}s_{ii}=0
+$$
 
-    이다. 여기서 $\delta_{ij}$는 $i=j$이면 1, 아니면 0인 Kronecker delta다.
-    이하 반복 첨자는 1부터 3까지 합한다. 평균응력의 미분까지 포함하면
+이다. 여기서 $\delta_{ij}$는 $i=j$이면 1, 아니면 0인 Kronecker delta다.
+이하 반복 첨자는 1부터 3까지 합한다. 평균응력의 미분까지 포함하면
 
-    $$
-    \frac{\partial\sigma_m}{\partial\sigma_{kl}}=\frac13\delta_{kl},
-    \qquad
-    \frac{\partial s_{ij}}{\partial\sigma_{kl}}
-    =\delta_{ik}\delta_{jl}-\frac13\delta_{ij}\delta_{kl}
-    $$
+$$
+\frac{\partial\sigma_m}{\partial\sigma_{kl}}=\frac13\delta_{kl},
+\qquad
+\frac{\partial s_{ij}}{\partial\sigma_{kl}}
+=\delta_{ik}\delta_{jl}-\frac13\delta_{ij}\delta_{kl}
+$$
 
-    을 얻는다. 이 성분 미분은 텐서의 전체 성분에 대해 쓴 것이며,
-    전단 성분을 하나로 묶는 Voigt 표기의 미분과는 구분한다.
-    이제 $\boldsymbol s:\boldsymbol s=s_{ij}s_{ij}$에 연쇄법칙을 적용한다.
+을 얻는다. 이 성분 미분은 텐서의 전체 성분에 대해 쓴 것이며,
+전단 성분을 하나로 묶는 Voigt 표기의 미분과는 구분한다.
+이제 $\boldsymbol s:\boldsymbol s=s_{ij}s_{ij}$에 연쇄법칙을 적용한다.
 
-    $$
-    \begin{aligned}
-    \frac{\partial(\boldsymbol s:\boldsymbol s)}{\partial\sigma_{kl}}
-    &=2s_{ij}\frac{\partial s_{ij}}{\partial\sigma_{kl}}\\
-    &=2s_{ij}\left(\delta_{ik}\delta_{jl}-\frac13\delta_{ij}\delta_{kl}\right)\\
-    &=2s_{kl}-\frac23\left(s_{11}+s_{22}+s_{33}\right)\delta_{kl}\\
-    &=2s_{kl}.
-    \end{aligned}
-    $$
+$$
+\begin{aligned}
+\frac{\partial(\boldsymbol s:\boldsymbol s)}{\partial\sigma_{kl}}
+&=2s_{ij}\frac{\partial s_{ij}}{\partial\sigma_{kl}}\\
+&=2s_{ij}\left(\delta_{ik}\delta_{jl}-\frac13\delta_{ij}\delta_{kl}\right)\\
+&=2s_{kl}-\frac23\left(s_{11}+s_{22}+s_{33}\right)\delta_{kl}\\
+&=2s_{kl}.
+\end{aligned}
+$$
 
 [^mises-chain-rule]: **von Mises 등가응력의 제곱근 미분.**
     마지막으로 제곱근의 미분을 적용한다. 이때 항복강도 $\sigma^Y$를 정하는
     내부변수는 고정하고 응력만 미분하므로 $\partial\sigma^Y/\partial\boldsymbol\sigma=0$이다.
     $\sigma^{VM}>0$인 항복면 위에서
 
-    $$
-    \begin{aligned}
-    \frac{\partial f}{\partial\boldsymbol\sigma}
-    &=\frac{\partial}{\partial\boldsymbol\sigma}
-    \left(\sqrt{\frac32\boldsymbol s:\boldsymbol s}-\sigma^Y\right)\\
-    &=\frac{1}{2\sqrt{\frac32\boldsymbol s:\boldsymbol s}}
-    \frac32\,(2\boldsymbol s)\\
-    &=\frac{3}{2}\frac{\boldsymbol s}{\sigma^{VM}}.
-    \end{aligned}
-    $$
+$$
+\begin{aligned}
+\frac{\partial f}{\partial\boldsymbol\sigma}
+&=\frac{\partial}{\partial\boldsymbol\sigma}
+\left(\sqrt{\frac32\boldsymbol s:\boldsymbol s}-\sigma^Y\right)\\
+&=\frac{1}{2\sqrt{\frac32\boldsymbol s:\boldsymbol s}}
+\frac32\,(2\boldsymbol s)\\
+&=\frac{3}{2}\frac{\boldsymbol s}{\sigma^{VM}}.
+\end{aligned}
+$$
 
 [^deviatoric-derivative]: **편차응력의 이중내적을 응력텐서로 미분하기.**
     $\Phi(\boldsymbol\sigma)=\boldsymbol s:\boldsymbol s$라 두자.
     이중내적의 미분에 곱의 법칙을 적용하면
 
-    $$
-    d\Phi
-    =d\boldsymbol s:\boldsymbol s+\boldsymbol s:d\boldsymbol s
-    =2\boldsymbol s:d\boldsymbol s
-    $$
+$$
+d\Phi
+=d\boldsymbol s:\boldsymbol s+\boldsymbol s:d\boldsymbol s
+=2\boldsymbol s:d\boldsymbol s
+$$
 
-    이다. 편차응력과 그 증분은
+이다. 편차응력과 그 증분은
 
-    $$
-    \boldsymbol s
-    =\boldsymbol\sigma-\frac13\operatorname{tr}(\boldsymbol\sigma)\boldsymbol I,
-    \qquad
-    d\boldsymbol s
-    =d\boldsymbol\sigma
-    -\frac13\operatorname{tr}(d\boldsymbol\sigma)\boldsymbol I
-    $$
+$$
+\boldsymbol s
+=\boldsymbol\sigma-\frac13\operatorname{tr}(\boldsymbol\sigma)\boldsymbol I,
+\qquad
+d\boldsymbol s
+=d\boldsymbol\sigma
+-\frac13\operatorname{tr}(d\boldsymbol\sigma)\boldsymbol I
+$$
 
-    이므로
+이므로
 
-    $$
-    \begin{aligned}
-    d\Phi
-    &=2\boldsymbol s:d\boldsymbol\sigma
-    -\frac23\operatorname{tr}(d\boldsymbol\sigma)
-    \boldsymbol s:\boldsymbol I\\
-    &=2\boldsymbol s:d\boldsymbol\sigma
-    -\frac23\operatorname{tr}(d\boldsymbol\sigma)
-    \operatorname{tr}(\boldsymbol s)\\
-    &=2\boldsymbol s:d\boldsymbol\sigma.
-    \end{aligned}
-    $$
+$$
+\begin{aligned}
+d\Phi
+&=2\boldsymbol s:d\boldsymbol\sigma
+-\frac23\operatorname{tr}(d\boldsymbol\sigma)
+\boldsymbol s:\boldsymbol I\\
+&=2\boldsymbol s:d\boldsymbol\sigma
+-\frac23\operatorname{tr}(d\boldsymbol\sigma)
+\operatorname{tr}(\boldsymbol s)\\
+&=2\boldsymbol s:d\boldsymbol\sigma.
+\end{aligned}
+$$
 
-    마지막 등식에서는 편차응력의 대각합이 0이라는
-    $\operatorname{tr}(\boldsymbol s)=0$을 사용했다. 한편 텐서에 대한
-    스칼라 함수의 미분 정의에 따라
+마지막 등식에서는 편차응력의 대각합이 0이라는
+$\operatorname{tr}(\boldsymbol s)=0$을 사용했다. 한편 텐서에 대한
+스칼라 함수의 미분 정의에 따라
 
-    $$
-    d\Phi
-    =\frac{\partial\Phi}{\partial\boldsymbol\sigma}
-    :d\boldsymbol\sigma
-    $$
+$$
+d\Phi
+=\frac{\partial\Phi}{\partial\boldsymbol\sigma}
+:d\boldsymbol\sigma
+$$
 
-    이므로, 임의의 $d\boldsymbol\sigma$에 대해 두 식이 같으려면
+이므로, 임의의 $d\boldsymbol\sigma$에 대해 두 식이 같으려면
 
-    $$
-    \frac{\partial(\boldsymbol s:\boldsymbol s)}
-    {\partial\boldsymbol\sigma}=2\boldsymbol s
-    $$
+$$
+\frac{\partial(\boldsymbol s:\boldsymbol s)}
+{\partial\boldsymbol\sigma}=2\boldsymbol s
+$$
 
-    이다. 즉 응력의 정수압 성분에 의한 항은
-    $\boldsymbol s:\boldsymbol I=\operatorname{tr}(\boldsymbol s)=0$ 때문에 사라진다.
+이다. 즉 응력의 정수압 성분에 의한 항은
+$\boldsymbol s:\boldsymbol I=\operatorname{tr}(\boldsymbol s)=0$ 때문에 사라진다.
 
 [^time-derivative-dot]: 기호 위의 점은 **시간에 대한 미분**을 뜻한다. 예를 들어
     $\dot{\boldsymbol\varepsilon}=d\boldsymbol\varepsilon/dt$는 변형률의 시간 변화율,

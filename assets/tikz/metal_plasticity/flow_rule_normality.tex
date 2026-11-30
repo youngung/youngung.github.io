@@ -24,11 +24,13 @@
   \draw[plastic,->,very thick] (\k*#1,\k*#2)--++({1.7*\nx},{1.7*\ny});
 }
 \pt{1}{0}{2}{-1}{}
-\pt{1}{0.5}{1.5}{0}{}
+% 평면변형: s2=s1/2를 항복식에 대입하면 s1=2/sqrt(3), s2=1/sqrt(3).
+\pgfmathsetmacro{\planeStrainStress}{1/sqrt(3)}
+\pt{2*\planeStrainStress}{\planeStrainStress}{1.5}{0}{}
 \pt{1}{1}{1}{1}{}
 \pt{0.57735}{-0.57735}{1}{-1}{}
 \node[anchor=north west,font=\small,align=left] at (4.5,-0.9) {일축 인장 $A$\\$d\boldsymbol\varepsilon^{pl}\propto(1,-\tfrac12,-\tfrac12)$};
-\node[anchor=west,font=\small,align=left] at (6.0,1.9) {평면변형 $B$\\$d\varepsilon_2^{pl}=0$};
+\node[anchor=west,font=\small,align=left] at (6.6,2.2) {평면변형 $B$\\$d\varepsilon_2^{pl}=0$};
 \node[anchor=east,font=\small,align=right] at (3.9,5.4) {등2축 인장 $C$\\$d\boldsymbol\varepsilon^{pl}\propto(\tfrac12,\tfrac12,-1)$};
 \node[anchor=west,font=\small,align=left] at (3.9,-4.4) {순수전단 $D$\\$\sigma_1=-\sigma_2$, $d\varepsilon_1^{pl}=-d\varepsilon_2^{pl}$};
 \node[plastic,font=\small,align=left,anchor=west] at (-5.6,-3.0) {빨간 화살표: $d\boldsymbol\varepsilon^{pl}$의 방향\\(항복면에 수직인 바깥쪽)};

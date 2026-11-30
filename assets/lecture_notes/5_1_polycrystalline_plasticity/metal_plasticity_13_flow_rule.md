@@ -124,10 +124,36 @@ $$
 하중 방향에 따라 소성적재 또는 탄성제하가 가능하다. 소성적재 중에는 갱신된 응력이
 항복면 위에 머물도록 일관성 조건 $df=0$을 함께 적용한다.
 
-![항복면 내부의 점 P, 항복면 위에서 소성변형이 진행되는 점 Q, 항복면 위에서 하중을 줄이는 점 R의 응력 경로와 소성승수](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions.png){: style="width: 1000px; max-width: 100%; height: auto;"}
+![파란 실선 화살표는 P, Q, R에서의 응력 증분, 빨간 점선 화살표는 Q와 일축 인장점 A에서의 소성변형률 증분을 나타낸다.](/assets/img/lecture_notes/metal_plasticity/flow_rule_loading_conditions.png){: style="width: 1000px; max-width: 100%; height: auto;"}
+
+파란 실선 화살표는 응력 증분 $d\boldsymbol\sigma$, 빨간 점선 화살표는 소성변형률 증분 $d\boldsymbol\varepsilon^{pl}$의 방향이다.
+그림처럼 항복면이 고정되어 있으면, 소성변형이 진행되는 점 $Q$에서 응력 증분은 항복면의 접선 방향이고
+연관 유동에 따른 소성변형률 증분은 바깥쪽 법선 방향이다.
+점 $P$와 $R$에서는 소성변형률 증분이 0이다.
 
 즉, $f=0$이라는 사실만으로 $d\lambda>0$이라고 단정할 수 없다. 점 $R$처럼
 항복면에서 안쪽으로 제하하면 $d\lambda=0$인 탄성응답이 가능하다.
+
+
+**일축 인장점 $A$에서의 횡방향 수축.** 방향 1로만 당기고 옆면이 자유로우면,
+항복 시 주응력은 $(\sigma_1,\sigma_2,\sigma_3)=(\sigma^Y,0,0)$이다.
+그림처럼 항복면을 고정한 완전소성 모델에서는 일축 인장 변형을 계속 가해도 응력이 이 점에 머무르므로
+$d\boldsymbol\sigma=0$이지만, $d\lambda>0$이어서 소성변형은 계속된다.
+
+von Mises 연관 유동에서 소성변형률 증분의 방향은 평균응력을 뺀 편차응력이 정한다.
+이때 평균응력이 $\sigma^Y/3$이므로 편차응력의 주성분은
+$(2\sigma^Y/3,-\sigma^Y/3,-\sigma^Y/3)$이고, 따라서
+
+$$
+(d\varepsilon_1^{pl},d\varepsilon_2^{pl},d\varepsilon_3^{pl})
+= d\lambda\,(1,-\tfrac12,-\tfrac12).
+$$
+
+방향 1로 늘어날 때 두 횡방향은 대칭이므로 같은 양만큼 줄어든다.
+각 횡방향 수축량이 축방향 신장량의 절반이어서 세 소성변형률 증분의 합은 0이고,
+소성변형으로 인한 체적 변화도 0이다.
+그림의 빨간 점선은 방향 1의 신장과 방향 2의 수축을 보여 준다.
+그림의 두 축에 포함되지 않은 방향 3에서도 방향 2와 같은 수축이 생긴다.
 
 ## 4.3. von Mises 연관 유동법칙
 
