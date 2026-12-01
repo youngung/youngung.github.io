@@ -37,6 +37,13 @@ authors:
 이렇게 위치마다 벡터가 정해지는 분포를 **벡터장(vector field)**이라고 한다.
 화살표는 해당 위치에서 벡터가 가리키는 방향과 크기를 보여 준다.
 
+이처럼 위치마다 스칼라값 하나가 정해지는 분포를 **스칼라장(scalar field)**이라고 한다.
+아래 그림에서 같은 위치 $(1,0)$을 비교하면, 스칼라장에는 값 $21$이,
+벡터장에는 위쪽을 향하는 벡터 $(0,1)$이 대응된다.
+화살표의 꼬리는 격자점에 놓인다. 벡터가 영벡터인 원점에는 화살표 대신 $\boldsymbol{0}$을 표시했다.
+
+![같은 3×3 격자에서 스칼라장은 점마다 숫자 하나를, 벡터장은 점마다 벡터 하나를 대응시킨다. 강조한 점 (1, 0)에서 스칼라값은 21이고 벡터는 위로 향하는 (0, 1)이다.](/assets/img/lecture_notes/data_mse/matplotlib15_scalar_vector_fields.png){: width="640" style="max-width: 100%; height: auto;"}
+
 ## 2.1. 세 위치의 변위 그리기
 
 <code>ax.quiver(X, Y, U, V)</code>에서 <code>X</code>, <code>Y</code>는
@@ -44,6 +51,8 @@ authors:
 아래 예제에서는 좌표와 변위의 단위가 모두 mm다.
 두 번째 화살표는 $(1,0)$에서 $(-0.4,0.6)$만큼 이동하므로
 끝점은 $(1-0.4,\;0+0.6)=(0.6,0.6)$이다.
+
+![시작점 X,Y는 (1,0)이다. 변위 성분 U=-0.4와 V=0.6을 왼쪽과 위쪽 점선으로 나타냈다. 파란 변위 화살표는 시작점에서 끝점 (0.6,0.6)으로 향한다.](../../img/lecture_notes/data_mse/matplotlib15_quiver_xyuv.png){: src="/assets/img/lecture_notes/data_mse/matplotlib15_quiver_xyuv.png" width="640" style="max-width: 100%; height: auto;"}
 
 ~~~python
 import matplotlib.pyplot as plt
@@ -53,8 +62,8 @@ U, V = [0.6, -0.4, 0.0], [0.4, 0.6, 0.7]
 
 fig, ax = plt.subplots(figsize=(6, 3.4), constrained_layout=True)
 ax.quiver(X, Y, U, V, angles="xy", scale_units="xy", scale=1,
-          pivot="tail", color="#176892", zorder=2)
-ax.scatter(X, Y, color="#333333", s=18, zorder=3, label="Start")
+          pivot="tail", color="blue", zorder=2)
+ax.scatter(X, Y, color="black", s=18, zorder=3, label="Start")
 ax.set(xlim=(-0.3, 2.4), ylim=(-0.3, 1.0), xlabel="x (mm)", ylabel="y (mm)")
 ax.set_aspect("equal")
 ax.grid(alpha=0.25)
@@ -114,6 +123,111 @@ plt.show()
 3차원에서는 시작점의 $z$ 좌표와 벡터의 $z$ 성분도 넘긴다. 다음 결정방향
 예제에서는 화살표가 모두 원점에서 출발하며, 방향을 비교하기 위해 벡터를
 단위벡터로 바꾼다. 2차원 옵션은 [Matplotlib quiver 공식 문서](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.quiver.html)를 참고한다.
+
+## 2.3. 스칼라장과 그래디언트 벡터장 나란히 그리기
+
+스칼라장 $f(x,y)=x^2/2+y^2$는 원점에서 가장 낮고 바깥으로 갈수록 높아지는 매끄러운 곡면이다.
+$f$가 같은 위치를 연결하면 타원형 등고선이 된다.
+각 위치에서 $x$와 $y$에 대한 변화율을 벡터로 묶은 것을 **그래디언트(gradient)**라고 한다.
+
+$$
+\nabla f(x,y)
+=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)
+=(x,2y).
+$$
+
+왼쪽에는 <code>contourf()</code>로 스칼라값을 색으로 표시하고,
+가운데에는 <code>quiver()</code>로 같은 등고선 위에 그래디언트를 그린다.
+오른쪽에는 <code>plot_surface()</code>로 같은 스칼라값을 높이 $z=f(x,y)$로 나타내고,
+바닥 $z=0$에는 그래디언트를 화살표로 그린다. 곡면은 바닥의 화살표가 보이도록 반투명하게 그린다.
+3차원 <code>quiver(X, Y, Z, U, V, W)</code>에서 <code>Z</code>는 화살표의 시작 높이,
+<code>W</code>는 세로축 $z$ 방향의 성분이다. 둘 다 0으로 두므로 각 화살표는
+바닥에서 시작해 $xy$ 평면 안의 방향 $(U,V)$를 가리킨다.
+바닥 그림에서는 <code>[::2, ::2]</code>로 격자의 행과 열을 하나씩 건너뛰어 화살표를 표시한다.
+이 곡면을 일정한 높이에서 수평으로 잘라 $xy$ 평면에 내려다보면 왼쪽의 타원형 등고선이 된다.
+<code>projection="3d"</code>는 세 번째 축에만 적용한다.
+등고선에는 촘촘한 격자를 쓰고, 화살표에는 성긴 격자를 써서 방향이 잘 보이게 한다.
+<code>scale=12</code>은 화살표의 표시 길이를 공통 배율로 줄인다.
+
+~~~python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 등고선과 곡면에는 같은 촘촘한 격자와 함수값 F를 사용한다.
+fine = np.linspace(-2.4, 2.4, 121)
+X_fine, Y_fine = np.meshgrid(fine, fine)
+F = 0.5 * X_fine**2 + Y_fine**2
+
+# 화살표끼리 겹치지 않도록 시작점에는 더 성긴 격자를 사용한다.
+coarse = np.linspace(-2, 2, 9)
+X, Y = np.meshgrid(coarse, coarse)
+# 각 시작점에서 x, y 방향의 편미분값을 화살표의 두 성분으로 사용한다.
+U, V = X, 2 * Y
+
+# 왼쪽과 가운데에서 같은 함수값의 등고선을 비교한다.
+levels = [0.5, 1, 2, 3, 4, 5, 6]
+fig = plt.figure(figsize=(12, 4.2), constrained_layout=True)
+fig.get_layout_engine().set(w_pad=0.35)
+# 한 행에 세 칸을 만들고, 세 번째 칸만 3차원 좌표축으로 설정한다.
+ax_scalar = fig.add_subplot(1, 3, 1)
+ax_gradient = fig.add_subplot(1, 3, 2)
+ax_surface = fig.add_subplot(1, 3, 3, projection="3d")
+
+# 왼쪽은 함수값을 색으로 채우고, 흰 등고선 위에 해당 값을 표시한다.
+filled = ax_scalar.contourf(X_fine, Y_fine, F, levels=20, cmap="viridis")
+lines = ax_scalar.contour(X_fine, Y_fine, F, levels=levels,
+                          colors="white", linewidths=0.7)
+ax_scalar.clabel(lines, fmt="%g")
+fig.colorbar(filled, ax=ax_scalar, label="f")
+ax_scalar.set_title(r"Scalar field: $f(x,y)=x^2/2+y^2$")
+
+# 가운데는 같은 등고선을 회색으로 그리고 그 위에 그래디언트를 겹친다.
+ax_gradient.contour(X_fine, Y_fine, F, levels=levels,
+                    colors="lightgray", linewidths=0.8)
+# angles="xy"는 데이터 좌표 기준으로 방향을 정한다.
+# scale=12는 길이를 공통으로 줄이고, pivot="tail"은 꼬리를 격자점에 둔다.
+ax_gradient.quiver(X, Y, U, V, angles="xy", scale_units="xy",
+                   scale=12, pivot="tail", color="blue", minlength=0)
+# 원점에서는 그래디언트가 0이므로 화살표 대신 검은 점을 찍는다.
+ax_gradient.scatter(0, 0, color="black", s=12, zorder=3)
+ax_gradient.set_title(r"Gradient field: $\nabla f(x,y)=(x,2y)$")
+
+# 두 평면 그림의 범위와 가로·세로 단위 길이를 맞춘다.
+for ax in (ax_scalar, ax_gradient):
+    ax.set(xlim=(-2.4, 2.4), ylim=(-2.4, 2.4), xlabel="x", ylabel="y")
+    ax.set_aspect("equal")
+
+# 오른쪽에서는 F를 높이로 사용하고 왼쪽과 같은 색상 범위를 적용한다.
+# alpha를 낮추면 곡면 아래의 화살표가 비쳐 보인다.
+ax_surface.plot_surface(X_fine, Y_fine, F, cmap="viridis",
+                        vmin=filled.norm.vmin, vmax=filled.norm.vmax, alpha=0.45)
+
+# 행과 열을 하나씩 건너뛰어 바닥에는 화살표를 더 적게 그린다.
+X_floor, Y_floor = X[::2, ::2], Y[::2, ::2]
+U_floor, V_floor = U[::2, ::2], V[::2, ::2]
+# zeros_like는 입력과 같은 모양으로 0 배열을 만든다.
+# Z=0은 시작 높이, W=0은 z 방향 성분이 없음을 뜻한다.
+Z = np.zeros_like(X_floor)
+W = np.zeros_like(U_floor)
+# (X_floor, Y_floor, Z)에서 (U_floor, V_floor, W) 방향으로 그린다.
+# length는 모든 화살표에 적용하는 공통 길이 배율이다.
+ax_surface.quiver(X_floor, Y_floor, Z, U_floor, V_floor, W,
+                  length=1 / 8, arrow_length_ratio=0.45,
+                  pivot="tail", color="blue", linewidth=1.2)
+ax_surface.set(zlim=(0, 9), xlim=(-2.55, 2.55), ylim=(-2.55, 2.55),
+               xlabel="x", ylabel="y", zlabel="f",
+               title=r"Surface: $z=f(x,y)$")
+
+plt.show()
+~~~
+
+![왼쪽은 스칼라장 x²/2+y²의 타원형 등고선, 가운데는 같은 등고선 위의 그래디언트 (x, 2y), 오른쪽은 반투명한 3차원 곡면과 바닥 z=0에 그린 그래디언트 화살표다.](../../img/lecture_notes/data_mse/matplotlib15_scalar_gradient.png){: src="/assets/img/lecture_notes/data_mse/matplotlib15_scalar_gradient.png" width="840" style="max-width: 100%; height: auto;"}
+
+그래디언트는 그 위치에서 $f$가 가장 빠르게 증가하는 방향을 가리키고,
+그 크기는 그 방향으로 단위 거리만큼 움직일 때의 순간 변화율이다.
+예를 들어 $(1,1)$에서는 $\nabla f=(1,2)$이므로 화살표는 오른쪽 위를 향하되
+가로보다 세로 성분이 두 배 크다. 화살표는 꼬리가 놓인 점에서 등고선에 수직이다.
+원점에서는 두 변화율이 모두 0이므로 화살표 대신 점을 표시했다.
 
 # 3. 재료공학 예제: 결정방향과 격자
 
