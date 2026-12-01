@@ -143,7 +143,8 @@ $$
 3차원 <code>quiver(X, Y, Z, U, V, W)</code>에서 <code>Z</code>는 화살표의 시작 높이,
 <code>W</code>는 세로축 $z$ 방향의 성분이다. 둘 다 0으로 두므로 각 화살표는
 바닥에서 시작해 $xy$ 평면 안의 방향 $(U,V)$를 가리킨다.
-바닥 그림에서는 <code>[::2, ::2]</code>로 격자의 행과 열을 하나씩 건너뛰어 화살표를 표시한다.
+바닥에도 가운데 그림과 같은 격자 <code>X, Y</code>와 성분 <code>U, V</code>를 사용한다.
+<code>Z</code>와 <code>W</code>에 숫자 <code>0</code>을 넘기면 모든 격자점에 같은 값이 적용된다.
 이 곡면을 일정한 높이에서 수평으로 잘라 $xy$ 평면에 내려다보면 왼쪽의 타원형 등고선이 된다.
 <code>projection="3d"</code>는 세 번째 축에만 적용한다.
 등고선에는 촘촘한 격자를 쓰고, 화살표에는 성긴 격자를 써서 방향이 잘 보이게 한다.
@@ -197,23 +198,14 @@ for ax in (ax_scalar, ax_gradient):
     ax.set(xlim=(-2.4, 2.4), ylim=(-2.4, 2.4), xlabel="x", ylabel="y")
     ax.set_aspect("equal")
 
-# 오른쪽에서는 F를 높이로 사용하고 왼쪽과 같은 색상 범위를 적용한다.
-# alpha를 낮추면 곡면 아래의 화살표가 비쳐 보인다.
+# 오른쪽에서는 F를 높이로 사용하고 왼쪽과 같은 색상 범위를 적용한다 (filled.norm.vmin, filled.norm.vmax)
+# alpha를 낮추면 곡면 아래의 화살표가 비쳐 보인다. (alpha=0.45)
 ax_surface.plot_surface(X_fine, Y_fine, F, cmap="viridis",
                         vmin=filled.norm.vmin, vmax=filled.norm.vmax, alpha=0.45)
 
-# 행과 열을 하나씩 건너뛰어 바닥에는 화살표를 더 적게 그린다.
-X_floor, Y_floor = X[::2, ::2], Y[::2, ::2]
-U_floor, V_floor = U[::2, ::2], V[::2, ::2]
-# zeros_like는 입력과 같은 모양으로 0 배열을 만든다.
-# Z=0은 시작 높이, W=0은 z 방향 성분이 없음을 뜻한다.
-Z = np.zeros_like(X_floor)
-W = np.zeros_like(U_floor)
-# (X_floor, Y_floor, Z)에서 (U_floor, V_floor, W) 방향으로 그린다.
-# length는 모든 화살표에 적용하는 공통 길이 배율이다.
-ax_surface.quiver(X_floor, Y_floor, Z, U_floor, V_floor, W,
-                  length=1 / 8, arrow_length_ratio=0.45,
-                  pivot="tail", color="blue", linewidth=1.2)
+# 기존 격자와 성분을 재사용한다. Z=0과 W=0은 모든 화살표에 적용된다.
+ax_surface.quiver(X, Y, 0, U, V, 0,
+                  length=1 / 10, pivot="tail", color="blue")
 ax_surface.set(zlim=(0, 9), xlim=(-2.55, 2.55), ylim=(-2.55, 2.55),
                xlabel="x", ylabel="y", zlabel="f",
                title=r"Surface: $z=f(x,y)$")
