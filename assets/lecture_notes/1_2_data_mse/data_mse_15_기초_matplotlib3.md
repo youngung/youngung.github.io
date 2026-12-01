@@ -159,30 +159,28 @@ fine = np.linspace(-2.4, 2.4, 121)
 X_fine, Y_fine = np.meshgrid(fine, fine)
 F = 0.5 * X_fine**2 + Y_fine**2
 
-# 화살표끼리 겹치지 않도록 시작점에는 더 성긴 격자를 사용한다.
-coarse = np.linspace(-2, 2, 9)
-X, Y = np.meshgrid(coarse, coarse)
-# 각 시작점에서 x, y 방향의 편미분값을 화살표의 두 성분으로 사용한다.
-U, V = X, 2 * Y
-
 # 왼쪽과 가운데에서 같은 함수값의 등고선을 비교한다.
 levels = [0.5, 1, 2, 3, 4, 5, 6]
 fig = plt.figure(figsize=(12, 4.2), constrained_layout=True)
 fig.get_layout_engine().set(w_pad=0.35)
-# 한 행에 세 칸을 만들고, 세 번째 칸만 3차원 좌표축으로 설정한다.
+# 왼쪽 축: 스칼라값을 색과 흰 등고선으로 표시한다.
 ax_scalar = fig.add_subplot(1, 3, 1)
-ax_gradient = fig.add_subplot(1, 3, 2)
-ax_surface = fig.add_subplot(1, 3, 3, projection="3d")
-
-# 왼쪽은 함수값을 색으로 채우고, 흰 등고선 위에 해당 값을 표시한다.
 filled = ax_scalar.contourf(X_fine, Y_fine, F, levels=20, cmap="viridis")
 lines = ax_scalar.contour(X_fine, Y_fine, F, levels=levels,
                           colors="white", linewidths=0.7)
 ax_scalar.clabel(lines, fmt="%g")
 fig.colorbar(filled, ax=ax_scalar, label="f")
 ax_scalar.set_title(r"Scalar field: $f(x,y)=x^2/2+y^2$")
+ax_scalar.set(xlim=(-2.4, 2.4), ylim=(-2.4, 2.4), xlabel="x", ylabel="y")
+ax_scalar.set_aspect("equal")
 
-# 가운데는 같은 등고선을 회색으로 그리고 그 위에 그래디언트를 겹친다.
+# 가운데 축: 회색 등고선 위에 그래디언트 화살표를 겹친다.
+ax_gradient = fig.add_subplot(1, 3, 2)
+# 화살표끼리 겹치지 않도록 시작점에는 더 성긴 격자를 사용한다.
+coarse = np.linspace(-2, 2, 9)
+X, Y = np.meshgrid(coarse, coarse)
+# 각 시작점에서 x, y 방향의 편미분값을 화살표의 두 성분으로 사용한다.
+U, V = X, 2 * Y
 ax_gradient.contour(X_fine, Y_fine, F, levels=levels,
                     colors="lightgray", linewidths=0.8)
 # angles="xy"는 데이터 좌표 기준으로 방향을 정한다.
@@ -192,14 +190,12 @@ ax_gradient.quiver(X, Y, U, V, angles="xy", scale_units="xy",
 # 원점에서는 그래디언트가 0이므로 화살표 대신 검은 점을 찍는다.
 ax_gradient.scatter(0, 0, color="black", s=12, zorder=3)
 ax_gradient.set_title(r"Gradient field: $\nabla f(x,y)=(x,2y)$")
+ax_gradient.set(xlim=(-2.4, 2.4), ylim=(-2.4, 2.4), xlabel="x", ylabel="y")
+ax_gradient.set_aspect("equal")
 
-# 두 평면 그림의 범위와 가로·세로 단위 길이를 맞춘다.
-for ax in (ax_scalar, ax_gradient):
-    ax.set(xlim=(-2.4, 2.4), ylim=(-2.4, 2.4), xlabel="x", ylabel="y")
-    ax.set_aspect("equal")
-
-# 오른쪽에서는 F를 높이로 사용하고 왼쪽과 같은 색상 범위를 적용한다 (filled.norm.vmin, filled.norm.vmax)
-# alpha를 낮추면 곡면 아래의 화살표가 비쳐 보인다. (alpha=0.45)
+# 오른쪽 축: F를 높이로 그리며 왼쪽과 같은 색상 범위를 쓴다.
+ax_surface = fig.add_subplot(1, 3, 3, projection="3d")
+# alpha를 낮추면 곡면 아래의 화살표가 비쳐 보인다.
 ax_surface.plot_surface(X_fine, Y_fine, F, cmap="viridis",
                         vmin=filled.norm.vmin, vmax=filled.norm.vmax, alpha=0.45)
 
@@ -220,6 +216,115 @@ plt.show()
 예를 들어 $(1,1)$에서는 $\nabla f=(1,2)$이므로 화살표는 오른쪽 위를 향하되
 가로보다 세로 성분이 두 배 크다. 화살표는 꼬리가 놓인 점에서 등고선에 수직이다.
 원점에서는 두 변화율이 모두 0이므로 화살표 대신 점을 표시했다.
+
+## 2.4. 벡터장의 발산과 컬, 스칼라장의 라플라시안
+
+그래디언트 $\nabla f$는 스칼라장의 변화율을 두 성분으로 묶은 벡터장이다.
+이미 주어진 벡터장 $\boldsymbol u=(U,V)$의 공간 변화는 **발산(divergence)**과 **컬(curl)**로 살펴볼 수 있다.
+
+| 연산 | 2차원 식 | 읽는 방법 |
+|---|---|---|
+| 발산 | $\nabla\cdot\boldsymbol u=\partial U/\partial x+\partial V/\partial y$ | 작은 영역의 경계를 통해 바깥으로 나가는 순흐름을 면적으로 나눈 국소적인 값이다. 양수이면 유출이 유입보다 크다. |
+| 컬의 $z$ 성분 | $(\nabla\times\boldsymbol u)_z=\partial V/\partial x-\partial U/\partial y$ | 작은 폐곡선을 반시계 방향으로 돌 때의 순환을 면적으로 나눈 국소적인 값이다. 양수이면 $+z$ 쪽에서 내려다볼 때 반시계 방향의 순환이다. |
+
+### 두 골짜기가 있는 스칼라장
+
+두 골짜기를 가진 스칼라장 $f(x,y)=(x^2-1)^2+y^2$를 생각하자.
+그래디언트는 $\nabla f=(4x(x^2-1),2y)$이다.
+그래디언트에 발산을 적용하면 스칼라장의 **라플라시안(Laplacian)**을 얻는다.
+
+$$
+\nabla^2 f
+=\nabla\cdot(\nabla f)
+=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}
+=(12x^2-4)+2=12x^2-2.
+$$
+
+| 위치 | 곡면에서의 모습 | $\nabla f$ | $\nabla^2 f$ |
+|---|---|---|---:|
+| $(0,0)$ | $x$ 방향으로 아래로 굽고 $y$ 방향으로 위로 굽는 안장점 | $(0,0)$ | $-2$ |
+| $(\pm1,0)$ | 두 방향 모두 위로 굽는 골짜기의 바닥 | $(0,0)$ | $10$ |
+
+세 점 모두 기울기가 0이지만 이차미분의 합은 다르다.
+이 예제에서는 $\lvert x\rvert<1/\sqrt6$인 가운데 띠에서 라플라시안이 음수이고,
+그 밖에서는 양수다. 경계에서는 두 방향 이차미분의 합이 0이다.
+
+### 그래디언트를 90° 돌리면
+
+그래디언트 $\nabla f=(f_x,f_y)$는 등고선에 수직이다. 각 벡터를 반시계 방향으로
+90° 돌려 $\boldsymbol u=(-f_y,f_x)$로 만들면 벡터가 등고선에 접한다.
+두 방향을 비교할 수 있는 곳은 그래디언트가 0이 아닌 지점이다.
+
+$$
+(\nabla\times\nabla f)_z
+=\frac{\partial f_y}{\partial x}-\frac{\partial f_x}{\partial y}=0,
+\qquad
+(\nabla\times\boldsymbol u)_z
+=\frac{\partial f_x}{\partial x}-\frac{\partial(-f_y)}{\partial y}
+=\nabla^2 f.
+$$
+
+따라서 네 번째 그림의 색상 지도는 곡면의 라플라시안이면서 동시에 돌린 벡터장의 컬이다.
+가운데의 음수 띠는 국소적으로 시계 방향, 양옆의 양수 영역은 반시계 방향의 순환에 해당한다.
+안장점이나 골짜기 바닥에서 벡터 자체가 0이어도, 컬은 그 주변의 벡터 변화를 측정하므로 0일 필요가 없다.
+
+~~~python
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import TwoSlopeNorm
+
+# 같은 함수값을 곡면과 두 벡터장의 배경 등고선에 사용한다.
+q = np.linspace(-1.5, 1.5, 121)
+X, Y = np.meshgrid(q, q)
+F = (X**2 - 1)**2 + Y**2
+laplacian = 12 * X**2 - 2
+
+# 화살표는 더 성긴 격자에 그린다.
+coarse = np.linspace(-1.25, 1.25, 11)
+Xq, Yq = np.meshgrid(coarse, coarse)
+Fx, Fy = 4 * Xq * (Xq**2 - 1), 2 * Yq
+
+fig = plt.figure(figsize=(8.5, 7.6), constrained_layout=True)
+
+# 1. 왼쪽 위: 같은 스칼라값을 높이로 표시한다.
+ax_surface = fig.add_subplot(2, 2, 1, projection="3d")
+ax_surface.plot_surface(X, Y, F, cmap="viridis")
+ax_surface.set(xlabel="x", ylabel="y", title=r"Surface: $z=(x^2-1)^2+y^2$")
+
+# 2. 오른쪽 위: 그래디언트는 등고선에 수직이다.
+ax_gradient = fig.add_subplot(2, 2, 2)
+ax_gradient.contour(X, Y, F, levels=[0.25, 0.5, 1, 1.5, 2.5, 3.5], colors="gray")
+ax_gradient.quiver(Xq, Yq, Fx, Fy, color="blue", angles="xy",
+                   scale_units="xy", scale=16, minlength=0)
+ax_gradient.set_title(r"Gradient: $(f_x,f_y)$")
+
+# 3. 왼쪽 아래: (-Fy, Fx)는 (Fx, Fy)를 반시계 방향으로 90도 돌린다.
+ax_rotated = fig.add_subplot(2, 2, 3)
+ax_rotated.contour(X, Y, F, levels=[0.25, 0.5, 1, 1.5, 2.5, 3.5], colors="gray")
+ax_rotated.quiver(Xq, Yq, -Fy, Fx, color="red", angles="xy",
+                  scale_units="xy", scale=16, minlength=0)
+ax_rotated.set_title(r"Rotated gradient: $(-f_y,f_x)$")
+
+# 4. 오른쪽 아래: 0을 색의 가운데에 두어 음수와 양수를 구분한다.
+ax_map = fig.add_subplot(2, 2, 4)
+norm = TwoSlopeNorm(vmin=laplacian.min(), vcenter=0, vmax=laplacian.max())
+colors = ax_map.pcolormesh(X, Y, laplacian, cmap="coolwarm", norm=norm)
+ax_map.contour(X, Y, laplacian, levels=[0], colors="black", linestyles="dashed")
+ax_map.set_title(r"Laplacian = curl of rotated gradient ($z$ component)", fontsize=10)
+fig.colorbar(colors, ax=ax_map, shrink=0.8, ticks=[-2, 0, 5, 10, 20, 25])
+
+for ax in (ax_gradient, ax_rotated, ax_map):
+    ax.set(xlim=(-1.5, 1.5), ylim=(-1.5, 1.5), xlabel="x", ylabel="y")
+    ax.set_aspect("equal")
+
+plt.show()
+~~~
+
+![두 골짜기가 있는 곡면과 같은 등고선 위에 그린 두 벡터장. 그래디언트는 등고선에 수직이고 90도 돌린 그래디언트는 등고선에 접한다. 색상 지도에서 라플라시안은 가운데 띠에서 음수, 양옆에서 양수다.](../../img/lecture_notes/data_mse/matplotlib15_laplacian_curl.png){: src="/assets/img/lecture_notes/data_mse/matplotlib15_laplacian_curl.png" width="800" style="max-width: 100%; height: auto;"}
+
+두 벡터장에는 같은 <code>scale</code>을 적용했다. 각 위치에서 회전 전후의 벡터 크기가 같다.
+<code>TwoSlopeNorm</code>은 음수와 양수의 값 범위가 달라도 색상표의 가운데를 $0$에 맞춘다.
+파란 영역은 음수, 붉은 영역은 양수이고, 검은 점선은 두 영역을 나누는 $\nabla^2 f=0$의 경계다.
 
 # 3. 재료공학 예제: 결정방향과 격자
 
