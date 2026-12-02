@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: 소성 유동법칙
-description: 변형률 분해, 연관 유동법칙(normality), 소성승수와 결정 슬립 기반 유동
+description: 변형률 분해, 연관 유동법칙(normality), 소성승수(plastic multiplier)와 결정 슬립 기반 유동
 target: 학부 3학년
 permalink: /assets/lecture_notes/3_1_metal_plasticity/metal_plasticity_13_flow_rule/
 featured: true
@@ -42,7 +42,7 @@ $f<0$이면 탄성 영역, $f=0$이면 항복면 위라고 구분했다.
 |---|---|---|
 | 어떤 응력 상태에서 소성변형이 시작되는가? | 항복조건 | 12·13장 |
 | 소성변형률은 **어느 방향**으로 생기는가? | **유동법칙** | 4–5절 |
-| 소성변형률은 **얼마나** 생기는가? | 소성승수 $d\lambda$ | 6절 |
+| 소성변형률은 **얼마나** 생기는가? | 소성승수(plastic multiplier) $d\lambda$ | 6절 |
 | 소성변형이 진행되면 항복응력은 어떻게 달라지는가? | 경화법칙 | 16장 |
 
 먼저 전체 변형률을 탄성과 소성으로 나누고(2–3절),
@@ -305,13 +305,59 @@ $$
 \sigma^{VM}=\sqrt{\frac{1}{2}\bigg((\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\bigg)}
 $$
 
-편차응력도 응력의 함수이므로 평균응력을 미분한 항이 생긴다.
-그러나 $\operatorname{tr}(\boldsymbol s)=0$이어서 그 항이 사라지고,
-다음을 얻는다.[^deviatoric-components][^deviatoric-derivative]
+$\Phi(\boldsymbol\sigma)=\boldsymbol s:\boldsymbol s$라 두자.
+이중내적의 미분에 곱의 법칙을 적용하면
 
 $$
-\frac{\partial(\boldsymbol s:\boldsymbol s)}{\partial\boldsymbol\sigma}=2\boldsymbol s
+d\Phi
+=d\boldsymbol s:\boldsymbol s+\boldsymbol s:d\boldsymbol s
+=2\boldsymbol s:d\boldsymbol s
 $$
+
+이다. 편차응력과 그 증분은
+
+$$
+\boldsymbol s
+=\boldsymbol\sigma-\frac13\operatorname{tr}(\boldsymbol\sigma)\boldsymbol I,
+\qquad
+d\boldsymbol s
+=d\boldsymbol\sigma
+-\frac13\operatorname{tr}(d\boldsymbol\sigma)\boldsymbol I
+$$
+
+이므로, 곱의 법칙으로 얻은 식에 $d\boldsymbol s$를 대입하면 평균응력의 변화에서 오는 항이 나타난다.
+
+$$
+\begin{aligned}
+d\Phi
+&=2\boldsymbol s:d\boldsymbol\sigma
+-\frac23\operatorname{tr}(d\boldsymbol\sigma)
+(\boldsymbol s:\boldsymbol I)\\
+&=2\boldsymbol s:d\boldsymbol\sigma
+-\frac23\operatorname{tr}(d\boldsymbol\sigma)
+\operatorname{tr}(\boldsymbol s)\\
+&=2\boldsymbol s:d\boldsymbol\sigma.
+\end{aligned}
+$$
+
+마지막 등식에서는 편차응력의 대각합이 0이라는
+$\operatorname{tr}(\boldsymbol s)=0$을 사용했다. 한편 텐서에 대한
+스칼라 함수의 미분 정의에 따라
+
+$$
+d\Phi
+=\frac{\partial\Phi}{\partial\boldsymbol\sigma}
+:d\boldsymbol\sigma
+$$
+
+이므로, 임의의 $d\boldsymbol\sigma$에 대해 두 식이 같으려면
+
+$$
+\frac{\partial(\boldsymbol s:\boldsymbol s)}
+{\partial\boldsymbol\sigma}=2\boldsymbol s
+$$
+
+이다. 같은 결과를 응력 성분별로도 확인할 수 있다.[^deviatoric-components]
 
 항복강도를 정하는 내부변수를 고정하고 제곱근을 미분하면,
 $\sigma^{VM}>0$인 항복면 위에서 다음과 같다.[^mises-chain-rule]
@@ -363,7 +409,7 @@ d\boldsymbol\varepsilon^{pl}:d\boldsymbol\varepsilon^{pl}
 $$
 
 를 얻는다.
-즉 von Mises 연관 유동법칙에서 소성승수는 곧 **등가 소성변형률 증분**이다.
+즉 von Mises 연관 유동법칙에서 소성승수(plastic multiplier)의 증분 $d\lambda$는 곧 **등가 소성변형률 증분**이다.
 덕분에 일축 시험에서 구한 경화곡선(16장)을 다축 응력 상태에도 같은 척도로 적용할 수 있다.
 
 ## 5.4. 예제
@@ -439,34 +485,63 @@ $$
 
 ### 예제 4. 평면변형 인장
 
-방향 2의 소성변형률이 0, 즉 $d\varepsilon_2^{pl}=0$이 되는 평면응력 상태를 찾자.
-응력 상태가
+방향 1로 인장($\sigma_1>0$)할 때 방향 2의 **소성변형률 증분**이
+$d\varepsilon_2^{pl}=0$이 되는 평면응력 상태를 찾고, 그때의 항복응력을 구하자.
+
+**1. 평면응력 조건으로 편차 주응력을 구한다.**
+방향 3을 두께 방향으로 두면 $\sigma_3=0$이다.
+주응력 좌표계에서 응력의 대각 성분은 $(\sigma_1,\sigma_2,0)$이므로,
+세 주응력의 평균과 편차 주응력은
 
 $$
-[\boldsymbol\sigma]=
-\begin{bmatrix}
-\sigma_1&0&0\\
-0&\sigma_2&0\\
-0&0&0
-\end{bmatrix}
+\sigma_m=\frac{\sigma_1+\sigma_2+0}{3},
+\qquad
+(s_1,s_2,s_3)=(\sigma_1-\sigma_m,\ \sigma_2-\sigma_m,\ -\sigma_m)
 $$
 
-이면
+이다. 방향 3의 응력이 0이어도 평균응력을 빼면 $s_3=-\sigma_m$이 된다.
+
+**2. 방향 2의 소성변형률 증분이 0이 되는 응력비를 구한다.**
+von Mises 연관 유동법칙을 방향 2 성분에 적용하면
 
 $$
-\boldsymbol s=\left(\sigma_1-\sigma_m,\ \sigma_2-\sigma_m,\ -\sigma_m\right),\qquad \sigma_m=\frac{\sigma_1+\sigma_2}{3}
+d\varepsilon_2^{pl}
+=d\lambda\,\frac{3}{2}\frac{s_2}{\sigma^{VM}}
+=d\lambda\,\frac{3}{2\sigma^{VM}}\frac{2\sigma_2-\sigma_1}{3}
 $$
 
-이다. $d\varepsilon_2^{pl}\propto s_2=0$이려면 $\sigma_2=\sigma_m=(\sigma_1+\sigma_2)/3$이어야 하므로 $\sigma_2=\sigma_1/2$이다.
-이때 $\boldsymbol s=(\sigma_1/2,\,0,\,-\sigma_1/2)$이고
+이다. 소성변형이 진행되는 경우($d\lambda>0$)에 이 성분이 0이려면
+$2\sigma_2-\sigma_1=0$이어야 한다. 따라서 $\sigma_2=\sigma_1/2$이다.
+즉 방향 2의 소성변형을 막으려면 방향 1 인장응력의 절반만큼 방향 2에도 인장응력이 필요하다.
+
+**3. 이 응력비에서 항복조건을 적용한다.**
+$\sigma_2=\sigma_1/2$를 대입하면 $\sigma_m=\sigma_1/2$이므로
+$(s_1,s_2,s_3)=(\sigma_1/2,\,0,\,-\sigma_1/2)$이다. 따라서
 
 $$
-\sigma^{VM}=\sqrt{\frac32\cdot\frac{\sigma_1^2}{2}}=\frac{\sqrt3}{2}\sigma_1
+\begin{aligned}
+\boldsymbol s:\boldsymbol s
+&=\left(\frac{\sigma_1}{2}\right)^2+0^2+\left(-\frac{\sigma_1}{2}\right)^2
+=\frac{\sigma_1^2}{2},\\
+\sigma^{VM}
+&=\sqrt{\frac32\,\boldsymbol s:\boldsymbol s}
+=\frac{\sqrt3}{2}\sigma_1.
+\end{aligned}
 $$
 
-이다. $\sigma^{VM}=\sigma^Y$에서 $\sigma_1=2\sigma^Y/\sqrt3\approx1.155\,\sigma^Y$를 얻는다.
-한 방향의 소성변형이 구속되면 일축 인장보다 높은 응력에서 항복한다는 뜻이며,
-13장 4.3절의 비례하중 항복배율 계산과 같은 방법으로 확인할 수 있다.
+항복 시 $\sigma^{VM}=\sigma^Y$이므로 $\sigma_1=2\sigma^Y/\sqrt3\approx1.155\,\sigma^Y$이다.
+같은 항복강도에서 일축 인장보다 방향 1의 응력이 약 15.5% 높을 때 항복한다.
+13장 4.3절의 비례하중 항복배율 계산처럼 응력비를 먼저 정하고 항복조건으로 응력의 크기를 구한 것이다.
+
+유동법칙에 편차 주응력을 다시 대입하면 소성변형률 증분의 세 주성분은
+
+$$
+(d\varepsilon_1^{pl},d\varepsilon_2^{pl},d\varepsilon_3^{pl})
+=\frac{\sqrt3}{2}d\lambda\,(1,\,0,\,-1)
+$$
+
+이다. 방향 1로 늘어난 만큼 두께 방향 3으로 줄어들어 소성변형률 증분의 대각합은 0이다.
+이 예제에서 평면변형 조건은 방향 2의 소성 성분에 적용되며, 방향 2의 전체 변형률 증분에는 탄성 성분도 포함된다.
 
 ## 5.5. Tresca와 유동법칙
 
@@ -475,39 +550,118 @@ Tresca 항복면은 육각형의 모서리를 가지므로 모서리에서는 �
 모서리에서는 이웃한 두 면의 법선 방향을 비음수 비율로 섞은 방향이 모두 가능하다.
 이런 수학적 불편함 때문에 수치해석에서는 매끄러운 von Mises 항복면이 널리 쓰인다.
 
-# 6. 소성승수의 결정 (심화)
+# 6. 소성승수(plastic multiplier)의 결정 (심화)
+{: id="6-소성승수의-결정-심화"}
 
-지금까지는 $d\lambda$를 하나의 크기로만 다루었다.
-이제 일관성 조건 $df=0$과 Hooke 법칙으로 $d\lambda$를 구해 보자.
-항복함수의 응력에 대한 그래디언트, 즉 항복면의 바깥쪽 법선을
-$\boldsymbol n=\partial f/\partial\boldsymbol\sigma$로 두고,
-항복응력의 증가를 $d\sigma^Y=H\,d\lambda$로 쓴다.
-$H$는 경화 정도를 나타내는 계수로, 16장에서 구체적으로 다룬다.
-일관성 조건은 다음과 같다.
+항복면 위에서 소성변형이 진행되는 동안, 주어진 전체 변형률 증분
+$d\boldsymbol\varepsilon$으로부터 소성승수(plastic multiplier)의 증분 $d\lambda$를 구해 보자.
+
+**1. 항복면의 법선과 일관성 조건**
+
+항복함수 $f=\sigma^{VM}-\sigma^Y$를 응력으로 미분할 때는 항복강도 $\sigma^Y$를
+정하는 내부변수를 고정한다. 5.1절에서 구한 그래디언트는
+
+$$
+\boldsymbol n=\frac{\partial f}{\partial\boldsymbol\sigma}
+=\frac{3}{2}\frac{\boldsymbol s}{\sigma^{VM}}
+$$
+
+이다. $\boldsymbol n$은 항복면의 바깥쪽 법선 방향을 가리킨다.
+편차응력 $\boldsymbol s$에 스칼라를 곱한 것이므로, $\operatorname{tr}(\boldsymbol s)=0$에서
+
+$$
+\operatorname{tr}(\boldsymbol n)
+=\frac{3}{2\sigma^{VM}}\operatorname{tr}(\boldsymbol s)=0
+$$
+
+이다. 즉 $\boldsymbol n$은 대각합이 0인 **편차 텐서**이다.
+연관 유동법칙 $d\boldsymbol\varepsilon^{pl}=d\lambda\,\boldsymbol n$에 따라
+소성변형률 증분의 대각합도 0이므로 소성 유동은 부피를 바꾸지 않는다.
+
+소성변형이 진행되는 동안 응력점은 변하는 항복면 위에 있으므로 $f=0$을 유지한다.
+이때 응력이 변하고 항복강도도 경화에 따라 변하므로
 
 $$
 df=\boldsymbol n:d\boldsymbol\sigma-d\sigma^Y=0
 $$
 
-여기에 $d\boldsymbol\sigma=\boldsymbol E:(d\boldsymbol\varepsilon-d\lambda\,\boldsymbol n)$을 대입하면
+이어야 한다. 이것이 일관성 조건이다.
+von Mises 연관 유동에서는 $d\bar\varepsilon^{pl}=d\lambda$이므로
+항복강도의 증가를 $d\sigma^Y=H\,d\lambda$로 쓸 수 있다.
+$H$는 현재 등가 소성변형률에 대한 항복강도의 기울기이며, 16장에서 다룬다.
+
+**2. 변형률 분해와 Hooke 법칙으로 $d\lambda$를 구한다.**
+
+응력 증분을 만드는 것은 탄성변형률 증분이다. 전체 변형률 증분에서
+$d\boldsymbol\varepsilon^{pl}=d\lambda\,\boldsymbol n$을 빼고 Hooke 법칙을 적용하면
 
 $$
-\boldsymbol n:\boldsymbol E:d\boldsymbol\varepsilon-d\lambda\,\boldsymbol n:\boldsymbol E:\boldsymbol n-H\,d\lambda=0
+d\boldsymbol\sigma
+=\boldsymbol E:d\boldsymbol\varepsilon^{el}
+=\boldsymbol E:(d\boldsymbol\varepsilon-d\lambda\,\boldsymbol n)
 $$
 
-이고, $d\lambda$에 대해 정리하면 다음과 같다.
+이다. $\boldsymbol E$는 탄성 강성 텐서이다. 이 식과 $d\sigma^Y=H\,d\lambda$를
+일관성 조건에 대입하고 $d\lambda$가 곱해진 항을 모으면
 
 $$
-\boxed{d\lambda=\frac{\boldsymbol n:\boldsymbol E:d\boldsymbol\varepsilon}{\boldsymbol n:\boldsymbol E:\boldsymbol n+H}}
+\begin{aligned}
+0
+&=\boldsymbol n:(\boldsymbol E:d\boldsymbol\varepsilon)
+-d\lambda\,\boldsymbol n:(\boldsymbol E:\boldsymbol n)-H\,d\lambda,\\
+d\lambda\bigl(\boldsymbol n:(\boldsymbol E:\boldsymbol n)+H\bigr)
+&=\boldsymbol n:(\boldsymbol E:d\boldsymbol\varepsilon).
+\end{aligned}
 $$
 
-등방 탄성체에 von Mises 조건을 적용하면 $\boldsymbol n$이 편차 텐서이므로
-$\boldsymbol E:\boldsymbol n=2G\,\boldsymbol n$, $\boldsymbol n:\boldsymbol n=3/2$이고,
-따라서 $\boldsymbol n:\boldsymbol E:\boldsymbol n=3G$이다.
+따라서
 
 $$
-d\lambda=\frac{2G\,\boldsymbol n:d\boldsymbol\varepsilon}{3G+H}
+\boxed{d\lambda=\frac{\boldsymbol n:(\boldsymbol E:d\boldsymbol\varepsilon)}
+{\boldsymbol n:(\boldsymbol E:\boldsymbol n)+H}}
 $$
+
+이다. 우변의 분자는 전체 변형률 증분을 탄성으로 가정했을 때
+항복함수가 얼마나 증가하려 하는지를 나타낸다.
+분모에는 소성 유동이 탄성 응력 증분을 줄이는 효과와
+경화가 항복강도를 높이는 효과가 함께 들어간다.
+
+**3. 등방 탄성에서는 편차 텐서의 성질로 분자와 분모를 정리한다.**
+
+등방 탄성 강성은 대칭 텐서 $\boldsymbol A$의 편차 성분에 전단탄성계수 $G$를,
+부피 성분에 체적탄성계수 $K$를 다음과 같이 적용한다.
+
+$$
+\boldsymbol E:\boldsymbol A
+=2G\left(\boldsymbol A-\frac13\operatorname{tr}(\boldsymbol A)\boldsymbol I\right)
++K\operatorname{tr}(\boldsymbol A)\boldsymbol I.
+$$
+
+$\boldsymbol A=\boldsymbol n$이면 $\operatorname{tr}(\boldsymbol n)=0$이므로
+$\boldsymbol E:\boldsymbol n=2G\boldsymbol n$이다. 또
+$(\sigma^{VM})^2=\tfrac32\boldsymbol s:\boldsymbol s$에서
+
+$$
+\boldsymbol n:\boldsymbol n
+=\frac{9}{4}\frac{\boldsymbol s:\boldsymbol s}{(\sigma^{VM})^2}
+=\frac{9}{4}\frac{2}{3}=\frac{3}{2}.
+$$
+
+따라서 분모의 탄성 항은
+$\boldsymbol n:(\boldsymbol E:\boldsymbol n)=2G(\boldsymbol n:\boldsymbol n)=3G$이다.
+분자에서도 $\boldsymbol n:\boldsymbol I=\operatorname{tr}(\boldsymbol n)=0$이므로
+$d\boldsymbol\varepsilon$의 대각합에 비례하는 항은 모두 사라진다.
+따라서 $\boldsymbol n:(\boldsymbol E:d\boldsymbol\varepsilon)=2G\,\boldsymbol n:d\boldsymbol\varepsilon$이고,
+
+$$
+\boxed{d\lambda=\frac{2G\,\boldsymbol n:d\boldsymbol\varepsilon}{3G+H}}
+$$
+
+를 얻는다. 전체 변형률 증분 중 항복면의 법선 방향에 기여하는 성분이
+소성변형의 크기를 정한다. 예를 들어 세 방향에 같은 변형률 증분을 주면
+$d\boldsymbol\varepsilon$은 $\boldsymbol I$에 비례하므로 $\boldsymbol n:d\boldsymbol\varepsilon=0$이다.
+이 경우에는 평균응력만 변하고 von Mises 등가응력은 변하지 않는다.
+위 식은 소성 하중에 적용한다. 항복면에서 탄성 제하할 때는 $d\lambda=0$이다.
 
 일축 상태에서는 $d\sigma=E_t\,d\varepsilon$으로 쓰고, 접선계수 $E_t$는 다음을 만족한다.
 
@@ -808,7 +962,7 @@ $\mathrm{sgn}(\tau^s)$가 필요한 이유를 설명하라.
 
 ## 문제 10
 
-소성승수는 소성변형이 발생하지 않을 때 어떤 값을 갖는가?
+소성승수(plastic multiplier)는 소성변형이 발생하지 않을 때 어떤 값을 갖는가?
 슬립이 부피 변화를 일으키지 않는 이유를 Schmid 텐서로 설명하라.
 
 <!--
@@ -868,62 +1022,6 @@ $$
 &=\frac{3}{2}\frac{\boldsymbol s}{\sigma^{VM}}.
 \end{aligned}
 $$
-
-[^deviatoric-derivative]: **편차응력의 이중내적을 응력텐서로 미분하기.**
-    $\Phi(\boldsymbol\sigma)=\boldsymbol s:\boldsymbol s$라 두자.
-    이중내적의 미분에 곱의 법칙을 적용하면
-
-$$
-d\Phi
-=d\boldsymbol s:\boldsymbol s+\boldsymbol s:d\boldsymbol s
-=2\boldsymbol s:d\boldsymbol s
-$$
-
-이다. 편차응력과 그 증분은
-
-$$
-\boldsymbol s
-=\boldsymbol\sigma-\frac13\operatorname{tr}(\boldsymbol\sigma)\boldsymbol I,
-\qquad
-d\boldsymbol s
-=d\boldsymbol\sigma
--\frac13\operatorname{tr}(d\boldsymbol\sigma)\boldsymbol I
-$$
-
-이므로
-
-$$
-\begin{aligned}
-d\Phi
-&=2\boldsymbol s:d\boldsymbol\sigma
--\frac23\operatorname{tr}(d\boldsymbol\sigma)
-\boldsymbol s:\boldsymbol I\\
-&=2\boldsymbol s:d\boldsymbol\sigma
--\frac23\operatorname{tr}(d\boldsymbol\sigma)
-\operatorname{tr}(\boldsymbol s)\\
-&=2\boldsymbol s:d\boldsymbol\sigma.
-\end{aligned}
-$$
-
-마지막 등식에서는 편차응력의 대각합이 0이라는
-$\operatorname{tr}(\boldsymbol s)=0$을 사용했다. 한편 텐서에 대한
-스칼라 함수의 미분 정의에 따라
-
-$$
-d\Phi
-=\frac{\partial\Phi}{\partial\boldsymbol\sigma}
-:d\boldsymbol\sigma
-$$
-
-이므로, 임의의 $d\boldsymbol\sigma$에 대해 두 식이 같으려면
-
-$$
-\frac{\partial(\boldsymbol s:\boldsymbol s)}
-{\partial\boldsymbol\sigma}=2\boldsymbol s
-$$
-
-이다. 즉 응력의 정수압 성분에 의한 항은
-$\boldsymbol s:\boldsymbol I=\operatorname{tr}(\boldsymbol s)=0$ 때문에 사라진다.
 
 [^time-derivative-dot]: 기호 위의 점은 **시간에 대한 미분**을 뜻한다. 예를 들어
     $\dot{\boldsymbol\varepsilon}=d\boldsymbol\varepsilon/dt$는 변형률의 시간 변화율,
