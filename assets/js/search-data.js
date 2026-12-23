@@ -436,7 +436,10 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_14/";
-            },},{id: "projects-vpsc-evpsc-기반-마그네슘-이원계-합금의-전위활성도-평가",
+            },},{id: "news-정의찬-학생이-소성가공학회-진합-학술상-수상자로-선정되었습니다-축하합니다-trophy",
+          title: '정의찬 학생이 소성가공학회 진합 학술상 수상자로 선정되었습니다. 축하합니다! :trophy:',
+          description: "",
+          section: "News",},{id: "projects-vpsc-evpsc-기반-마그네슘-이원계-합금의-전위활성도-평가",
           title: 'VPSC/EVPSC 기반 마그네슘 이원계 합금의 전위활성도 평가',
           description: "",
           section: "Projects",handler: () => {
