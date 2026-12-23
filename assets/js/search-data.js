@@ -421,6 +421,21 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_11/";
+            },},{id: "news-데이터재료과학-최종-성적",
+          title: '데이터재료과학 최종 성적',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_12/";
+            },},{id: "news-소성가공-최종-성적",
+          title: '소성가공 최종 성적',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_13/";
+            },},{id: "news-다결정-소성-이론-최종-성적",
+          title: '다결정 소성 이론 최종 성적',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_14/";
             },},{id: "projects-vpsc-evpsc-기반-마그네슘-이원계-합금의-전위활성도-평가",
           title: 'VPSC/EVPSC 기반 마그네슘 이원계 합금의 전위활성도 평가',
           description: "",
